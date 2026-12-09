@@ -1,0 +1,52 @@
+---
+const { title = 'Voxo Chat: live rooms, reels and games', description = 'Live rooms with voice, text and cameras, plus reels, room games and gifts. Coming first to Windows 11, then Android and iOS. 18+ only.' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://voxochat.com/">
+<meta name="theme-color" content="#0F0B1A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style is:inline>
+/* VOICE: premium, energetic, nightlife-social; confident but calm.
+   IDEA: the page behaves like a live room you walk into: things type, light up and fly past.
+   PICTURE: a tilted app window running a live room (cameras, chat, gifts) in the hero.
+   COLOUR/TYPE: VoxoChat brand only: night #0F0B1A, surface #1A1428, violet #7C3AED/#A78BFA/#4C1D95, status green/red/grey; Plus Jakarta Sans.
+   LAYOUT: full-width dark bands, 1240px content, one big animation per screen height. */
+:root{color-scheme:dark;--bg:#0F0B1A;--sf:#1A1428;--v:#7C3AED;--vl:#A78BFA;--vd:#4C1D95;--ink:#F5F3FF;--mu:#A1A1AA;--on:#22C55E;--dnd:#EF4444;--off:#71717A;--line:rgba(167,139,250,.16);--glass:rgba(26,20,40,.7)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(64px,9vw,128px) 0;position:relative}
+.lead{color:var(--mu);font-size:17px;max-width:58ch;margin-top:16px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--v);color:#fff;font-weight:700;font-size:16px;line-height:1;font-family:inherit;cursor:pointer;text-decoration:none;box-shadow:0 0 0 0 rgba(124,58,237,.6),0 10px 40px -10px rgba(124,58,237,.9);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(124,58,237,.18),0 16px 50px -10px rgba(124,58,237,1)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--vl);outline-offset:3px}
+.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.note{font-size:13px;color:var(--off);margin-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<slot />
+</body>
+</html>

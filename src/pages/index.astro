@@ -1,0 +1,619 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base>
+<style is:inline>
+.aur{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.aur i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:55vw;height:55vw;left:-10vw;top:-15vw;background:radial-gradient(circle,#7C3AED,transparent 65%)}
+.aur i:nth-child(2){width:45vw;height:45vw;right:-12vw;top:20vh;background:radial-gradient(circle,#4C1D95,transparent 65%);animation-duration:28s}
+.aur i:nth-child(3){width:35vw;height:35vw;left:30vw;bottom:-15vw;background:radial-gradient(circle,#A78BFA,transparent 65%);opacity:.25;animation-duration:34s}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+nav{position:fixed;left:0;right:0;top:var(--wp-admin--admin-bar--height,0px);z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(15,11,26,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px;flex:none}
+.wm{white-space:nowrap}.wm span{color:#C4B5FD}
+.links{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--mu)}
+.links a{text-decoration:none;transition:color .2s}.links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B21B6"/></linearGradient><symbol id="vx" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="232" fill="url(#vxg)"/><g stroke-width="150" stroke-linecap="round"><line x1="724" y1="300" x2="512" y2="736" stroke="#C4B5FD"/><line x1="318" y1="300" x2="530" y2="736" stroke="#2E1065" stroke-opacity=".35"/><line x1="300" y1="300" x2="512" y2="736" stroke="#fff"/></g></symbol></defs></svg><div class="aur"><i></i><i></i><i></i></div><div class="grain"></div>
+<div style="height:72px" aria-hidden="true"></div><nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Voxo Chat home"><svg viewBox="0 0 1024 1024"><use href="#vx"/></svg><span class="wm">Voxo <span>Chat</span></span></a>
+  <div class="links"><a href="#tour">Features</a><a href="#games">Games</a><a href="#safety">Safety</a><a href="#faq">FAQ</a></div>
+  <a class="btn" href="#join">Join the waitlist</a>
+</div></nav>
+
+<style is:inline>
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,104px);text-align:center}
+.hero h1{font-size:clamp(44px,6.6vw,88px);font-weight:800;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#C4B5FD,#7C3AED);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-inline:auto}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;justify-content:center}
+.plat{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font-size:14px;color:var(--mu)}
+.stage{perspective:1800px;margin-top:clamp(40px,5vw,64px);text-align:left}
+.app{position:relative;transform:rotateX(8deg);transform-origin:50% 0;transition:transform .5s ease-out;box-shadow:0 50px 140px -40px rgba(124,58,237,.75);overflow:hidden;border-radius:20px;background:rgba(15,11,26,.92)}
+.app.flat{transform:none}
+/* room screen, mirrors room_page.dart */
+.rm{display:grid;grid-template-columns:minmax(0,1fr) 270px;height:clamp(560px,52vw,660px)}
+.rmain{display:flex;flex-direction:column;min-height:0}
+.rhead{display:flex;gap:14px;padding:14px 16px 12px 18px;background:var(--sf);border-bottom:1px solid #3A2F52}
+.rpic{width:52px;height:52px;border-radius:16px;flex:none;background:linear-gradient(135deg,#7C3AED,#F472B6);display:grid;place-items:center}
+.rinfo{flex:1}
+.rname{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.rb{display:inline-block;font-size:11.5px;font-weight:800;line-height:1.2;padding:2px 7px;border-radius:6px;border:1px solid}
+.rb.g{color:#22C55E;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.6)}
+.rb.r{color:#F59E0B;background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:5px;font-size:12px;color:var(--mu)}
+.chips span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.rdesc{font-size:12.5px;color:var(--mu);margin-top:6px;line-height:1.35}
+.racts{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+.racts .row{display:flex;align-items:center;gap:6px}
+.ib{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--vl)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.leave{background:rgba(239,68,68,.85);color:#fff}
+.pill.out{border:1px solid #3A2F52;color:var(--vl)}
+.pill.fill{background:var(--v);color:#fff}
+.camp{margin:10px 14px 4px;padding:8px;background:var(--sf);border:1px solid #3A2F52;border-radius:16px}
+.camh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin:0 2px 8px}
+.camh .sp{flex:1}.camh small{font-weight:500;color:var(--mu);font-size:12px;margin-right:4px}
+.seg{display:flex;border:1px solid #3A2F52;border-radius:999px;overflow:hidden}
+.seg i{font-style:normal;font-size:11.5px;font-weight:700;width:26px;height:24px;display:grid;place-items:center;color:var(--mu);border-left:1px solid #3A2F52;transition:background .3s,color .3s}
+.seg i:first-child{border-left:0}.seg i.on{background:rgba(124,58,237,.35);color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px;transition:all .4s}
+.ct{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#241C36;transition:box-shadow .3s}
+.ct svg.p{position:absolute;inset:0;width:100%;height:100%;animation:cin .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cin{from{opacity:0;transform:scale(1.08)}}
+.ct.talk{box-shadow:inset 0 0 0 2px #22C55E,0 0 18px -4px #22C55E}
+.lbl{position:absolute;left:7px;bottom:7px;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.55);font-size:11px;font-weight:700;color:#fff;max-width:calc(100% - 14px);overflow:hidden;white-space:nowrap}
+.lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:#EF4444;flex:none}
+.empty{display:grid;place-items:center;border:1px dashed #3A2F52;background:transparent;color:var(--off);font-size:11px;text-align:center;padding:6px}
+.bob{animation:bob 4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(1.5px) rotate(.6deg)}}
+.clist{flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%);display:flex;flex-direction:column;justify-content:flex-end;padding:4px 14px}
+.m{display:flex;gap:10px;padding:6px 8px;border-radius:10px;animation:pop .45s cubic-bezier(.2,.8,.2,1.15) both}
+.m .tx{font-size:13px;line-height:1.4}
+.m .nm{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.m .nm time{font-weight:500;font-size:11px;color:var(--mu)}
+.nb{align-self:center;display:inline-flex;align-items:center;gap:6px;margin:4px 0;padding:4px 12px;border-radius:999px;background:rgba(26,20,40,.9);border:1px solid #3A2F52;font-size:12px;color:var(--mu);animation:pop .45s both}
+.nb.ent{border-color:rgba(245,158,11,.5);color:var(--ink)}
+.nb.ent b{color:#FBBF24}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.av{flex:none;display:grid;place-items:center;font-weight:800;color:#fff;position:relative}
+.av .sd{position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;border:2px solid #1A1428}
+.comp{display:flex;align-items:center;gap:6px;padding:8px 14px 14px}
+.inp{flex:1;height:40px;border-radius:12px;border:1px solid #3A2F52;background:#241C36;display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--mu);overflow:hidden;white-space:nowrap}
+.inp.ty{color:var(--ink);border-color:var(--v)}
+.inp .cur{display:inline-block;width:1.5px;height:16px;background:var(--vl);margin-left:1px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.send{width:40px;height:40px;border-radius:12px;background:var(--v);display:grid;place-items:center;flex:none;transition:transform .2s}
+.send.go{transform:scale(.85)}
+.mem{border-left:1px solid #3A2F52;background:rgba(26,20,40,.75);display:flex;flex-direction:column;min-height:0}
+.memh{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 16px 10px;border-bottom:1px solid #3A2F52}
+.memh b{font-size:14px;font-weight:800}
+.occ{text-align:right;font-size:12.5px;font-weight:700}
+.occ span{display:inline-flex;align-items:center;gap:4px}
+.bar{width:64px;height:4px;border-radius:4px;background:#3A2F52;margin-top:5px;margin-left:auto;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--vl);transition:width .5s}
+.mlist{flex:1;min-height:0;overflow:hidden;padding:6px}
+.mr{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:10px;transition:background .3s;animation:pop .45s both}
+.mr:hover{background:rgba(255,255,255,.04)}
+.mr .n{flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mr .ics{display:flex;align-items:center;gap:6px;flex:none}
+.mr.talk .av{box-shadow:0 0 0 2px #A78BFA,0 0 14px #7C3AED}
+.camic{animation:pls 1.2s ease-in-out infinite alternate}
+@keyframes pls{from{opacity:.45}}
+.hand{display:inline-flex;align-items:center;gap:1px;font-size:10.5px;color:#FBBF24;font-weight:700}
+.gift{position:absolute;left:-80px;top:44%;width:72px;height:72px;pointer-events:none;opacity:0;z-index:3}
+.gift.fly{animation:fly 2.8s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes fly{0%{opacity:0;transform:translate(0,30px) scale(.6) rotate(-20deg)}15%{opacity:1}50%{transform:translate(min(38vw,480px),-50px) scale(1.6) rotate(8deg)}85%{opacity:1}100%{opacity:0;transform:translate(min(76vw,960px),10px) scale(.8) rotate(20deg)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:4;animation:sp .9s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(max-width:1000px){.rm{grid-template-columns:minmax(0,1fr) 220px}.rdesc,.racts .row .ib.hide{display:none}}
+@media(max-width:760px){.cgrid .ct:nth-child(n+5){display:none}.app{transform:none}.rm{grid-template-columns:1fr;height:auto}.rmain{height:560px}.mem{border-left:0;border-top:1px solid #3A2F52;height:250px}.racts{display:none}.cgrid{--n:2!important}.chips span:nth-child(n+3){display:none}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <h1 class="rv">Where the room comes <em>alive.</em></h1>
+  <p class="lead rv">Live rooms with voice, text and cameras. Reels, room games and gifts. All the people you vibe with, in one place that's built for 18+.</p>
+  <div class="ctas rv"><a class="btn" href="#join">Join the waitlist <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#tour">See how it works</a></div>
+  <p class="plat rv"><span class="dot" style="background:var(--on);box-shadow:0 0 10px var(--on)"></span>Coming first to Windows 11 · Android &amp; iOS next</p>
+  <div class="stage rv" id="stage">
+    <div class="app card" id="app">
+      <div class="rm">
+        <div class="rmain">
+          <div class="rhead">
+            <span class="rpic"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M9 18V5l12-2v13" stroke="#fff" stroke-width="2" fill="none"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+            <div class="rinfo">
+              <div class="rname">Late Night Music <span class="rb g">G</span></div>
+              <div class="chips"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Music and Entertainment</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h8M8 3v2c0 5-2 8-5 10M6 9c1 3 3 5 6 6M13 21l4-10 4 10M14.5 18h5"/></svg>English</span><span># Room 1042</span><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Owner: Mira</span></div>
+              <p class="rdesc">Chill sets, open mic after midnight. Raise your hand to play a track.</p>
+            </div>
+            <div class="racts">
+              <div class="row">
+                <span class="ib hide"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M7 6h10a5 5 0 015 5v2a4 4 0 01-7 2.6L14 14h-4l-1 1.6A4 4 0 012 13v-2a5 5 0 015-5zm1 3v2H6v2h2v2h2v-2h2v-2h-2V9zm8 1a1 1 0 100 2 1 1 0 000-2zm2 2a1 1 0 100 2 1 1 0 000-2z"/></svg></span>
+                <span class="ib hide"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span>
+                <span class="ib"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/></svg></span>
+                <span class="ib" style="color:var(--mu)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span>
+                <span class="pill leave"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 4h4v16h-4M10 16l-4-4 4-4M6 12h10"/></svg>Leave</span>
+              </div>
+              <div class="row">
+                <span class="ib"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg></span>
+                <span class="pill out"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a1.5 1.5 0 013 0v6M11 11V4a1.5 1.5 0 013 0v7M14 11V5a1.5 1.5 0 013 0v8c0 5-3 8-7 8-3 0-5-2-6-4l-2-4a1.5 1.5 0 012.5-1.5L8 14"/></svg>Raise hand</span>
+                <span class="pill fill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4"/></svg>Start camera</span>
+              </div>
+            </div>
+          </div>
+          <div class="camp">
+            <div class="camh"><svg width="17" height="17" viewBox="0 0 24 24" fill="#A78BFA"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>Cameras<span class="sp"></span><small>Layout</small><span class="seg" id="seg"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></div>
+            <div class="cgrid" id="cgrid"></div>
+          </div>
+          <div class="clist" id="clist"></div>
+          <div class="comp">
+            <span class="ib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span>
+            <span class="ib"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v10l-6 6H4z"/><path d="M14 20v-6h6"/></svg></span>
+            <span class="inp" id="inp">Write a message…</span>
+            <span class="send" id="send"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></span>
+          </div>
+        </div>
+        <aside class="mem">
+          <div class="memh"><b>In this room</b><div class="occ"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="#A78BFA"><circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-7 8-7s8 3 8 7z"/><circle cx="17" cy="7" r="3" opacity=".6"/></svg><b id="occ">0</b> / 60</span><div class="bar"><i id="occb" style="width:0"></i></div></div></div>
+          <div class="mlist" id="mlist"></div>
+        </aside>
+      </div>
+      <svg class="gift" id="gift" viewBox="0 0 64 64"></svg>
+    </div>
+    <p class="note">Illustrated sample room: the people, names and messages are made up. The real hero would use a produced Lottie or Rive animation, never real user footage.</p>
+  </div>
+</div></header>
+<style is:inline>
+.strip{border-block:1px solid var(--line);background:rgba(26,20,40,.5);overflow:hidden;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:40px;width:max-content;animation:mq 38s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track span{display:flex;align-items:center;gap:40px;font-size:clamp(18px,2.2vw,26px);font-weight:700;white-space:nowrap;color:#DDD6FE}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--v)}
+.track span:nth-child(3n+1)::after{background:var(--on)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="strip" aria-label="Room categories and languages"><div class="track" id="track"></div></div>
+
+<style is:inline>
+.tour .head{max-width:720px}
+.tgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);margin-top:24px;align-items:start}
+.steps{position:relative;padding-left:28px}
+.steps::before{content:"";position:absolute;left:5px;top:calc(36vh - 100px);bottom:calc(36vh - 100px);width:2px;background:var(--line);border-radius:2px}
+.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .5s;position:relative}
+.step::before{content:"";position:absolute;left:-28px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:all .4s}
+.step.act{opacity:1}
+.step:last-child{min-height:64vh}
+.tour{padding-bottom:clamp(32px,4vw,56px)}
+.step.act::before{background:var(--v);border-color:var(--vl);box-shadow:0 0 14px var(--v)}
+.step .k{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--vl);font-size:15px;margin-bottom:12px}
+.step h3{font-size:clamp(28px,3.4vw,42px);font-weight:800}
+.step ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:10px;color:#D4D4D8}
+.step li{display:flex;gap:12px;align-items:center}
+.step li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--v);flex:none}
+.stk{position:sticky;top:calc(50vh - min(300px,37vh));height:min(600px,74vh);margin-block:calc(36vh - min(300px,37vh))}
+.shell{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:rgba(15,11,26,.92)}
+.tbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #3A2F52;background:var(--sf)}
+.tbar .lg{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px}
+.tabs{display:flex;gap:4px;margin-inline:auto}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--mu);transition:background .4s,color .4s}
+.tab.on{background:rgba(124,58,237,.3);color:#fff}
+.tbar .me{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#7C3AED,#22D3EE);position:relative;flex:none}
+.tbar .me::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:#22C55E;border:2px solid var(--sf)}
+.views{position:relative;flex:1;min-height:0}
+.screen{position:absolute;inset:0;padding:16px;opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s;overflow:hidden}
+.screen.act{opacity:1;transform:none}
+.inl{display:none}
+.ttl{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ttl b{font-size:20px;font-weight:800;margin-right:auto}
+.srch{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:#241C36;border:1px solid #3A2F52;font-size:12px;color:var(--mu)}
+.cchips{display:flex;gap:6px;overflow:hidden;margin-bottom:12px}
+.cc{flex:none;padding:5px 11px;border-radius:20px;border:1px solid #3A2F52;font-size:12px;color:#D4D4D8;white-space:nowrap}
+.cc.on{background:rgba(124,58,237,.3);border-color:var(--v);color:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rc{padding:12px;border-radius:16px;background:var(--sf);border:1px solid #3A2F52;transition:transform .3s,border-color .3s}
+.rc:hover{transform:translateY(-3px);border-color:var(--v)}
+.rc .t{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.rc .t .pc{width:28px;height:28px;border-radius:9px;flex:none}
+.rc .t span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.rc p{font-size:12px;color:var(--mu);margin-top:6px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc .ft{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:8px;font-size:11.5px;color:var(--mu)}
+.rc .ft .cams{display:inline-flex;align-items:center;gap:4px;color:#F87171;font-weight:700}
+.reel{position:relative;height:100%;max-width:290px;margin:0 auto;border-radius:18px;overflow:hidden}
+.reel svg.p{position:absolute;inset:0;width:100%;height:100%}
+.reel .side{position:absolute;right:10px;bottom:76px;display:grid;gap:14px;justify-items:center;font-size:11px;font-weight:700}
+.reel .side span{width:40px;height:40px;border-radius:50%;background:rgba(15,11,26,.55);display:grid;place-items:center}
+.reel .cap{position:absolute;left:12px;right:64px;bottom:14px;font-size:12.5px;line-height:1.4}
+.reel .cap b{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.reel .fl{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid #fff;font-weight:700}
+.heart{animation:beat 1.6s infinite}@keyframes beat{15%{transform:scale(1.25)}30%{transform:scale(1)}}
+.sgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sc2{border-radius:16px;background:var(--sf);border:1px solid #3A2F52;padding:8px;transition:transform .3s}
+.sc2:hover{transform:translateY(-3px)}
+.sc2 .pv{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+.sc2 .pv svg.p{position:absolute;inset:0;width:100%;height:100%}
+.live{position:absolute;left:7px;top:7px;display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.55);font-size:10.5px;font-weight:800}
+.sc2 .rb{position:absolute;right:7px;top:7px}
+.sc2 b{display:block;font-size:14px;margin:8px 4px 2px}
+.sc2 .mt{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 4px 2px;font-size:11.5px;color:var(--mu)}
+.sc2 .mt span{display:inline-flex;align-items:center;gap:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tm{flex:none;padding:1px 8px;border-radius:999px;background:rgba(167,139,250,.14);color:var(--vl);font-weight:700}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}.stk{display:none}.steps{padding-left:0}.steps::before,.step::before{display:none}.step{min-height:0;opacity:1;margin-bottom:56px}.inl{display:block;position:relative;height:460px;margin-top:24px}.inl .screen{opacity:1;transform:none}}
+@media(max-width:520px){.rgrid,.sgrid2{grid-template-columns:1fr}.rc:nth-child(n+3),.sc2:nth-child(n+3){display:none}}
+</style>
+<section class="band tour" id="tour"><div class="wrap">
+  <div class="head rv"><h2>Three ways in. One place to hang out.</h2><p class="lead">Jump into a room, scroll what people are posting, or drop in on whoever's streaming right now.</p></div>
+  <div class="tgrid">
+    <div class="steps" id="steps"></div>
+    <div class="stk"><div class="shell card" id="shell"></div></div>
+  </div>
+  <p class="note">Rooms, people and counts in these screens are made-up samples.</p>
+</div></section>
+<style is:inline>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.ranks{padding:clamp(18px,2.6vw,28px)}
+.ranks .rh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;padding:0 6px 12px;border-bottom:1px solid #3A2F52;margin-bottom:8px}
+.ranks .rh small{color:var(--mu);font-weight:500;font-size:12.5px}
+.rank{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;opacity:0;transform:translateX(30px);transition:opacity .6s,transform .6s,background .3s}
+.rank:hover{background:rgba(255,255,255,.04)}
+.ranks.in .rank{opacity:1;transform:none}
+.rank .who{flex:1;min-width:0}
+.rank b{display:flex;align-items:center;gap:8px;font-size:15px}
+.rank small{color:var(--mu);font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.rank .ri{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.feat{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;color:#D4D4D8}
+.feat svg{display:block;margin-bottom:10px;color:var(--vl)}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap split">
+  <div class="rv">
+    <h2>Rooms that run themselves.</h2>
+    <p class="lead">Talk on the mic, type in chat, or turn your camera on. Every room has a clear chain of command, so the vibe stays good and trolls don't last.</p>
+    <div class="feats">
+      <div class="feat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg>Single or multi mic, with a raised-hand queue</div>
+      <div class="feat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Live chat with emoji and stickers</div>
+      <div class="feat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-4v12l-6-4"/></svg>Watch up to 5 cameras at once</div>
+    </div>
+  </div>
+  <div class="card ranks" id="ranks"></div>
+</div></section>
+<style is:inline>
+.games{text-align:center}
+.games .lead{margin-inline:auto}
+.board{position:relative;width:min(340px,80vw);aspect-ratio:1;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px}
+.cell{border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);display:grid;place-items:center}
+.cell svg{width:58%;height:58%}
+.cell svg *{stroke-dasharray:100;stroke-dashoffset:100;animation:draw .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.wl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wl line{stroke:#F5F3FF;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px #A78BFA);stroke-dasharray:500;stroke-dashoffset:500;transition:stroke-dashoffset .7s ease-out}
+.wl.go line{stroke-dashoffset:0}
+.score{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin-top:22px;font-weight:700}
+.score span{display:flex;align-items:center;gap:10px}
+.team{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:8px;font-size:13px;font-style:normal}
+.team::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+</style>
+<section class="band games" id="games"><div class="wrap">
+  <div class="rv"><h2>Rooms aren't just for talking.</h2><p class="lead">The host starts a game, Red and Blue call their moves on the mic or in chat, and the whole room watches the board fill up live. XO comes first; more games plug in later.</p></div>
+  <div class="card board rv" id="board"></div>
+  <div class="score"><span><i class="team" style="background:rgba(239,68,68,.15);color:#FCA5A5">Red · X</i><b id="sx">0</b></span><span><i class="team" style="background:rgba(59,130,246,.15);color:#93C5FD">Blue · O</i><b id="so">0</b></span></div>
+</div></section>
+<style is:inline>
+.gifts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:44px}
+.gb{position:relative;aspect-ratio:1;border-radius:20px;border:1px solid var(--line);background:var(--glass);cursor:pointer;display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.8,.2,1.4),box-shadow .3s;font-family:inherit;color:var(--ink);padding:0}
+.gb:hover{transform:translateY(-8px) scale(1.04);box-shadow:0 20px 50px -18px rgba(124,58,237,.9)}
+.gb svg{width:52%;height:52%}
+.gb small{position:absolute;bottom:10px;font-size:12.5px;color:var(--mu)}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:10px 16px;border-radius:999px;border:1px dashed rgba(167,139,250,.4);font-size:14px;color:#DDD6FE}
+@media(max-width:760px){.gifts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="rv"><h2>Show some love, loudly.</h2><p class="lead">Send a gift to the voice that made your night. It flies across the whole room, so everyone sees it. Tap one to try.</p></div>
+  <div class="gifts rv" id="gifts"></div>
+  <span class="soon rv"><span class="dot" style="background:var(--vl)"></span>Creator rewards are coming in a later release.</span>
+</div></section>
+
+<style is:inline>
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.sc{padding:26px;border-radius:20px}
+.sc .si{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(124,58,237,.18);color:var(--vl);margin-bottom:18px}
+.sc h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.sc p{color:var(--mu);font-size:15px;margin-top:8px}
+.shield{width:min(120px,26vw);margin-bottom:8px}
+.shield path.ring{stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1.4s ease-out}
+.in .shield path.ring{stroke-dashoffset:0}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="safety"><div class="wrap">
+  <div class="rv">
+    <svg class="shield" viewBox="0 0 100 110" fill="none"><path d="M50 6l38 14v30c0 26-17 46-38 54C29 96 12 76 12 50V20z" fill="rgba(124,58,237,.15)"/><path class="ring" d="M50 6l38 14v30c0 26-17 46-38 54C29 96 12 76 12 50V20z" stroke="#A78BFA" stroke-width="3"/><path d="M34 54l11 11 22-24" stroke="#22C55E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Safe by design, not as an afterthought.</h2><p class="lead">Fun only works when people feel safe. These protections are built into VoxoChat from day one.</p>
+  </div>
+  <div class="sgrid" id="sgrid"></div>
+</div></section>
+
+<style is:inline>
+.tl{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tl .base,.tl .fill{position:absolute;left:0;right:0;top:15px;height:3px;border-radius:3px;background:var(--line)}
+.tl .fill{background:linear-gradient(90deg,var(--on),var(--v));transform-origin:left;transform:scaleX(0)}
+.ms{position:relative;padding-top:48px}
+.ms .nd{position:absolute;top:4px;left:0;width:25px;height:25px;border-radius:50%;background:var(--bg);border:3px solid var(--line);transition:border-color .4s,box-shadow .4s}
+.ms.lit .nd{border-color:var(--vl);box-shadow:0 0 18px var(--v)}
+.ms:first-child .nd{border-color:var(--on);box-shadow:0 0 18px var(--on)}
+.ms h3{font-size:22px;font-weight:800}.ms p{color:var(--mu);font-size:15px;margin-top:6px}
+.ms .st{display:inline-block;font-size:12.5px;font-weight:700;margin-top:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#DDD6FE}
+@media(max-width:700px){.tl{grid-template-columns:1fr;gap:32px;padding-left:40px}.tl .base,.tl .fill{left:11px;right:auto;top:0;bottom:0;width:3px;height:auto;transform-origin:top;transform:scaleY(0)}.tl .base{transform:none}.ms{padding-top:0}.ms .nd{left:-40px}}
+</style>
+<section class="band"><div class="wrap">
+  <div class="rv"><h2>Windows first. Your phone next.</h2><p class="lead">We're launching where long chat sessions feel best, then bringing the same rooms to your pocket.</p></div>
+  <div class="tl" id="tl"><i class="base"></i><i class="fill" id="tlf"></i>
+    <div class="ms"><i class="nd"></i><h3>Windows 11</h3><p>Rooms, Reels, cameras and games in a fast desktop app.</p><span class="st">Closed beta first</span></div>
+    <div class="ms"><i class="nd"></i><h3>Android</h3><p>Your rooms and friends, synced to your phone.</p><span class="st">Coming next</span></div>
+    <div class="ms"><i class="nd"></i><h3>iOS</h3><p>Same app, same people, on iPhone.</p><span class="st">Coming next</span></div>
+  </div>
+</div></section>
+
+<style is:inline>
+.join{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.form{padding:clamp(22px,3vw,36px);border-radius:24px;box-shadow:0 30px 100px -30px rgba(124,58,237,.7)}
+.form label.f{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.form input[type=email]{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(15,11,26,.7);color:var(--ink);font:16px inherit;font-family:inherit}
+.chk{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:14px;color:#D4D4D8;cursor:pointer}
+.chk input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--v);flex:none}
+.form .btn{width:100%;justify-content:center;margin-top:22px}
+.err{color:#F87171;font-size:14px;margin-top:12px;min-height:1.2em}
+.ok{text-align:center;padding:20px 0}
+.ok svg{margin-bottom:12px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;line-height:1;color:var(--vl);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mu);padding-bottom:20px;max-width:60ch}
+@media(max-width:900px){.join{grid-template-columns:1fr}}
+</style>
+<section class="band" id="join"><div class="wrap join">
+  <div class="rv">
+    <h2>Get in before the doors open.</h2><p class="lead">Join the waitlist and we'll send you an invite when the Windows beta starts. No spam, just the invite and launch news.</p>
+    <div class="card form" id="formbox" style="margin-top:32px">
+      <form id="wf" novalidate>
+        <label class="f" for="em">Email address</label>
+        <input id="em" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="chk"><input type="checkbox" id="age"> I'm 18 or older.</label>
+        <label class="chk"><input type="checkbox" id="pp"> I agree to the Privacy Policy and to get emails about the VoxoChat launch.</label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+    </div>
+    <p class="note">Prototype only: this form doesn't save anything. In Elementor it connects to Brevo or Mailchimp with double opt-in.</p>
+  </div>
+  <div class="faq rv" id="faq">
+    <h3 style="font-size:24px;font-weight:800;margin-bottom:8px">Questions</h3>
+    <details><summary>Is VoxoChat free?</summary><p>Yes. Joining rooms, chatting, watching Reels and playing games is free. Gifts will be bought with coins inside the app.</p></details>
+    <details><summary>When does it launch?</summary><p>The Windows 11 closed beta comes first, and people on the waitlist get invited first. Android and iOS follow after.</p></details>
+    <details><summary>Who can join?</summary><p>VoxoChat is for adults only. You must be 18 or older to create an account.</p></details>
+    <details><summary>How do you keep rooms safe?</summary><p>Every room has a G or R rating, nudity is removed everywhere, and you can report or block any user, message, room, reel or camera. Room owners and admins moderate their rooms, and AI moderation screens cameras and reels.</p></details>
+    <details><summary>Can I run my own room?</summary><p>Yes. Create a room, pick a category and language, and appoint superadmins and admins to help you run it.</p></details>
+  </div>
+</div></section>
+
+<style is:inline>
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:20px;margin-left:auto}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+  <a class="logo" href="#top" style="color:var(--ink)"><svg viewBox="0 0 1024 1024"><use href="#vx"/></svg><span class="wm">Voxo <span>Chat</span></span></a>
+  <span>© 2026 VoxoChat · voxochat.com</span>
+  <div class="fl"><a href="#join">Privacy Policy</a><a href="#join">Terms of Service</a><a href="#faq">Help</a><a href="#join">Contact</a></div>
+</div></footer>
+
+<style is:inline>
+/* phone and tablet refinements */
+.srch{white-space:nowrap}
+@media(max-width:900px){
+ .inl{height:auto}.inl .shell{position:relative;inset:auto}.inl .views{flex:none}.inl .screen{position:relative;inset:auto}
+ .inl .reel{height:440px}
+}
+@media(max-width:600px){
+ .band{padding:56px 0}
+ .hero{padding-top:28px}
+ nav .wrap{height:64px}nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+ .logo{font-size:18px}.logo svg{width:30px;height:30px}
+ .ctas .btn{width:100%;max-width:340px;justify-content:center}
+ .feats{gap:8px}.feat{display:flex;align-items:center;gap:12px;padding:12px 14px}.feat svg{margin:0;flex:none}
+ .sgrid{gap:10px;margin-top:32px}.sc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;padding:16px}.sc .si{width:44px;height:44px;margin:0;grid-row:span 2}.sc h3{font-size:17px}.sc p{margin-top:2px;font-size:14px}
+ .shield{width:72px}
+ .gifts{gap:10px;margin-top:28px}
+ .ttl .srch{display:none}
+ .step{margin-bottom:44px}.step ul{font-size:15px}
+ .tl{margin-top:36px}
+ .board{margin-top:28px}
+ .faq summary{font-size:16px;padding:16px 0}
+ footer .fl{margin-left:0;width:100%;gap:16px}
+}
+@media(max-width:1000px) and (min-width:761px){.rhead{flex-wrap:wrap}.rinfo{flex:1 1 calc(100% - 70px)}.racts{width:100%;flex-direction:row;justify-content:space-between;align-items:center}.chips span:nth-child(3){display:none}}
+@media(max-width:380px){.hero h1{font-size:40px}nav .btn{padding:0 12px}.wm span{display:inline}}
+</style>
+<script is:inline>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=[['#7C3AED','#C084FC'],['#4C1D95','#818CF8'],['#9333EA','#F472B6'],['#1E1B4B','#22D3EE'],['#6D28D9','#FBBF24'],['#312E81','#A78BFA'],['#BE185D','#FB7185'],['#0F766E','#5EEAD4']];
+const SKIN=['#F1C7A5','#C68B62','#8D5A3B','#E8B48F','#A86B48','#F5D0B5','#6B4430','#DDA77E'];
+const HAIR=['#2B1B12','#121018','#6B3E1F','#C9A06A','#3B2416','#7A2E1E','#1F1A2E','#8B6B4A'];
+const SHIRT=['#7C3AED','#0EA5E9','#F43F5E','#22C55E','#F59E0B','#E5E7EB','#1E293B','#A78BFA'];
+const hash=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+
+/* an illustrated person on camera: room backdrop, lamp, head, hair, shoulders */
+let pid=0;
+const person=(name,tall)=>{const h=hash(name),i=h%8,j=(h>>>3)%8,k=(h>>>6)%8,long=(h>>>9)%3===0,id='p'+(pid++),[a,b]=COL[(h>>>4)%8];
+ return `<svg class="p" viewBox="${tall?'0 -46 160 146':'0 0 160 100'}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect y="${tall?-46:0}" width="160" height="${tall?146:100}" fill="url(#${id})"/><rect y="${tall?-46:0}" width="160" height="${tall?146:100}" fill="#0F0B1A" opacity=".35"/><circle cx="${h%2?30:130}" cy="22" r="26" fill="url(#${id}l)"/><rect x="${h%2?112:14}" y="30" width="34" height="3" rx="1.5" fill="#fff" opacity=".18"/><rect x="${h%2?116:18}" y="20" width="6" height="10" rx="1" fill="#fff" opacity=".2"/><rect x="${h%2?125:27}" y="23" width="5" height="7" rx="1" fill="#fff" opacity=".14"/><g class="bob" style="animation-delay:-${h%4}s">${long?`<path d="M62 46c-4 14-2 30 2 36h32c4-6 6-22 2-36z" fill="${HAIR[j]}"/>`:''}<path d="M36 100c0-22 20-34 44-34s44 12 44 34z" fill="${SHIRT[k]}"/><path d="M36 100c0-22 20-34 44-34s44 12 44 34z" fill="#000" opacity=".12"/><rect x="73" y="56" width="14" height="14" rx="5" fill="${SKIN[i]}"/><ellipse cx="80" cy="45" rx="15" ry="18" fill="${SKIN[i]}"/><path d="M64 44c-2-17 9-24 16-24s19 6 16 24c-2-8-7-12-16-12s-14 4-16 12z" fill="${HAIR[j]}"/><ellipse cx="74.5" cy="46" rx="1.6" ry="2" fill="#1F1A2E"/><ellipse cx="85.5" cy="46" rx="1.6" ry="2" fill="#1F1A2E"/><path d="M75.5 53.5q4.5 3.5 9 0" stroke="#7A3B2E" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="71" cy="51" r="2.4" fill="#F472B6" opacity=".22"/><circle cx="89" cy="51" r="2.4" fill="#F472B6" opacity=".22"/><ellipse cx="80" cy="60" rx="8" ry="2.5" fill="#000" opacity=".08"/></g></svg>`};
+const avatar=(name,size,st)=>{const [a,b]=COL[hash(name)%8],r=Math.min(12,Math.max(6,size*.26));
+ const sc={on:'#22C55E',dnd:'#EF4444',off:'#71717A'}[st];
+ return `<span class="av" style="width:${size}px;height:${size}px;border-radius:${r}px;background:linear-gradient(135deg,${a},${b});font-size:${size*.42}px">${esc(name[0])}${sc?`<i class="sd" style="background:${sc}"></i>`:''}</span>`};
+const ICON={
+ cam:'<svg class="camic" width="16" height="16" viewBox="0 0 24 24" fill="#EF4444"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>',
+ mic:c=>`<svg width="16" height="16" viewBox="0 0 24 24" fill="${c}"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+ hand:n=>`<span class="hand"><svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B"><path d="M8 13V5a1.5 1.5 0 013 0v6-7a1.5 1.5 0 013 0v7-6a1.5 1.5 0 013 0v8c0 5-3 8-7 8-3 0-5-2-6-4l-2-4a1.5 1.5 0 012.5-1.5L8 14z"/></svg>${n}</span>`,
+ crown:'<svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5A7 7 0 0112 15a7 7 0 01-3.5-1.5z"/></svg>',
+ sa:'<svg width="16" height="16" viewBox="0 0 24 24" fill="#A78BFA"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg>',
+ ad:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/></svg>'};
+
+/* nav */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>20),{passive:true});
+
+/* ---------- hero room ---------- */
+const ME='Alex';
+let members=[{n:'Mira',r:'owner'},{n:'DJ Nova',r:'sa'},{n:'Theo',r:'ad'},{n:'Sana'},{n:'Luka'},{n:'Noor'},{n:'Kai'},{n:'Lea'},{n:'Omar'},{n:'Yuki',st:'dnd'},{n:'Ana'},{n:'Ivan'},{n:ME},{n:'Zara'},{n:'Max'}];
+const POOL=['Elif','Rami','Chen','Sofia','Diego','Hana','Jonas','Amara'];
+const cams=new Set(['Mira','DJ Nova','Sana','Luka','Theo']);
+let watching=['DJ Nova','Mira','Sana','Luka'],layout=4,mic='DJ Nova',hands=['Kai'],talking=false;
+const mlist=$('#mlist'),clist=$('#clist'),cgrid=$('#cgrid'),inp=$('#inp');
+const renderMembers=()=>{const by=n=>members.find(m=>m.n===n);
+ const rest=members.filter(m=>m.n!==mic&&!hands.includes(m.n)).sort((a,b)=>a.n.localeCompare(b.n));
+ const order=[by(mic),...hands.map(by),...rest].filter(Boolean);
+ mlist.innerHTML=order.map(m=>{const ic=[];
+  if(cams.has(m.n))ic.push(ICON.cam);
+  if(m.n===mic)ic.push(ICON.mic(talking?'#A78BFA':'#22C55E'));else if(hands.includes(m.n))ic.push(ICON.hand(hands.indexOf(m.n)+1));
+  if(m.r==='owner')ic.push(ICON.crown);else if(m.r==='sa')ic.push(ICON.sa);else if(m.r==='ad')ic.push(ICON.ad);
+  return `<div class="mr${m.n===mic&&talking?' talk':''}" style="animation:${m.fresh?'':'none'}">${avatar(m.n,30,m.st||'on')}<span class="n">${esc(m.n)}</span><span class="ics">${ic.join('')}</span></div>`}).join('');
+ members.forEach(m=>m.fresh=false);
+ const occ=members.length+9;$('#occ').textContent=occ;$('#occb').style.width=(occ/60*100)+'%'};
+const renderCams=()=>{cgrid.style.setProperty('--n',layout);
+ [...$('#seg').children].forEach((s,i)=>s.classList.toggle('on',i+1===layout));
+ const slots=[];for(let i=0;i<layout;i++)slots.push(watching[i]);
+ cgrid.innerHTML=slots.map(n=>n?`<div class="ct${n===mic&&talking?' talk':''}" data-n="${esc(n)}">${person(n)}<span class="lbl">${esc(n)}</span></div>`:`<div class="ct empty">Click a name to open a camera</div>`).join('')};
+const setTalk=v=>{talking=v;cgrid.querySelectorAll('.ct').forEach(c=>c.classList.toggle('talk',v&&c.dataset.n===mic));
+ const row=[...mlist.children][0];if(row){row.classList.toggle('talk',v);const s=row.querySelector('.ics svg:not(.camic)');if(s&&!row.querySelector('.hand'))s.setAttribute('fill',v?'#A78BFA':'#22C55E')}};
+const now=()=>{const d=new Date();return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')};
+const push=html=>{clist.insertAdjacentHTML('beforeend',html);while(clist.children.length>8)clist.firstElementChild.remove()};
+const say=(n,t)=>push(`<div class="m">${avatar(n,30)}<div><div class="nm">${esc(n)}${members.find(m=>m.n===n&&m.r==='owner')?ICON.crown:''}<time>${now()}</time></div><div class="tx">${esc(t)}</div></div></div>`);
+const note=(html,cls='')=>push(`<div class="nb ${cls}">${html}</div>`);
+const SPARK='<svg width="14" height="14" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></svg>';
+const CAMN='<svg width="14" height="14" viewBox="0 0 24 24" fill="#A78BFA"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>';
+const LINES=[['Kai','this set is unreal'],['Noor','who\'s next on the mic?'],['Lea','hi from Lisbon'],['Omar','Nova play the one from last night'],['Ana','Theo your mic is so clean'],['Ivan','first time here, love the vibe'],['Zara','turning my cam on in a sec'],['Sana','the bass on this one'],['Mira','welcome everyone, raise your hand to play a track'],['Max','can we get a karaoke round later?'],['Luka','greetings from Belgrade'],['Theo','keep it friendly in chat please']];
+const MINE=['anyone know this track?','Nova this mix is insane','raising my hand for the next one'];
+let li=0,mi=0;
+const actMsg=()=>{const [n,t]=LINES[li++%LINES.length];if(members.some(m=>m.n===n))say(n,t);else say('Kai',t)};
+const actType=()=>{const t=MINE[mi++%MINE.length];let k=0;inp.classList.add('ty');
+ const step=()=>{inp.innerHTML=esc(t.slice(0,k))+'<span class="cur"></span>';if(k++<t.length)setTimeout(step,45+Math.random()*50);else setTimeout(()=>{$('#send').classList.add('go');setTimeout(()=>$('#send').classList.remove('go'),180);say(ME,t);inp.classList.remove('ty');inp.textContent='Write a message…'},350)};step()};
+let pi=0;
+const actJoin=()=>{const n=POOL[pi++%POOL.length];if(members.some(m=>m.n===n))return actMsg();members.push({n,fresh:true});renderMembers();
+ if(pi%2)note(`${SPARK}<b>${esc(n)}</b>&nbsp;made an entrance${SPARK}`,'ent');else note(`${esc(n)} joined`)};
+const actLeave=()=>{const c=members.filter(m=>!m.r&&m.n!==ME&&m.n!==mic&&!hands.includes(m.n)&&!cams.has(m.n));if(c.length<9)return actMsg();const m=c[Math.floor(Math.random()*c.length)];members=members.filter(x=>x!==m);renderMembers();note(`${esc(m.n)} left`)};
+const actHand=()=>{const c=members.filter(m=>m.n!==mic&&!hands.includes(m.n)&&m.n!==ME&&m.st!=='dnd');const m=c[Math.floor(Math.random()*c.length)];hands.push(m.n);renderMembers();note(`${esc(m.n)} raised a hand`)};
+const actMic=()=>{if(!hands.length)return actHand();const next=hands.shift();setTalk(false);mic=next;renderMembers();renderCams();note(`${ICON.mic('#22C55E')}<b style="color:var(--ink)">${esc(next)}</b>&nbsp;is on the mic`)};
+const actCamUp=()=>{const c=members.filter(m=>!cams.has(m.n)&&m.n!==ME&&m.st!=='dnd');const m=c.find(x=>x.n===mic)||c[Math.floor(Math.random()*c.length)];cams.add(m.n);renderMembers();note(`${CAMN}${esc(m.n)} started a camera`);
+ setTimeout(()=>{layout=Math.min(5,layout+1);watching=[...watching.filter(n=>n!==m.n),m.n].slice(-layout);renderCams()},900)};
+const actCamDown=()=>{if(layout<=3)return actMsg();layout--;const gone=watching.pop();cams.delete(gone);renderCams();renderMembers();note(`${CAMN}${esc(gone)} stopped the camera`)};
+const actGift=()=>{flyGift();setTimeout(()=>note(`<b style="color:#FBBF24">Ivan</b>&nbsp;sent ${esc(mic)} a ${gk[(gi-1)%gk.length]}`),1200)};
+const PLAN=[actMsg,actType,actMsg,actJoin,actMic,actMsg,actCamUp,actMsg,actHand,actGift,actType,actMsg,actLeave,actMic,actMsg,actCamDown,actJoin,actMsg,actHand,actMsg,actLeave,actCamUp,actType,actMsg,actGift,actCamDown];
+renderMembers();renderCams();
+say('Mira','welcome everyone, raise your hand to play a track');say('Noor','who\'s next on the mic?');note(`${SPARK}<b>Kai</b>&nbsp;made an entrance${SPARK}`,'ent');say('Lea','hi from Lisbon');
+
+/* gifts */
+const G={
+ Rose:'<path d="M32 30c-8 0-12-6-12-12 4 2 6 0 12-6 6 6 8 8 12 6 0 6-4 12-12 12z" fill="#F43F5E"/><path d="M32 30v26M32 42c-6-2-10-6-10-10M32 46c6-2 9-6 9-9" stroke="#22C55E" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ Heart:'<path d="M32 54S8 40 8 24a12 12 0 0124-4 12 12 0 0124 4c0 16-24 30-24 30z" fill="#EC4899"/><path d="M18 22a6 6 0 016-5" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/>',
+ Star:'<path d="M32 6l7.6 16.4L58 24.6 44.5 37l3.4 18L32 46.4 16.1 55l3.4-18L6 24.6l18.4-2.2z" fill="#FBBF24"/>',
+ Crown:'<path d="M8 46l4-28 12 12 8-18 8 18 12-12 4 28z" fill="#FACC15"/><rect x="8" y="48" width="48" height="8" rx="3" fill="#EAB308"/><circle cx="32" cy="36" r="4" fill="#F43F5E"/>',
+ Rocket:'<path d="M32 6c10 8 14 20 12 34H20C18 26 22 14 32 6z" fill="#E9D5FF"/><circle cx="32" cy="24" r="5" fill="#7C3AED"/><path d="M20 34l-8 12h10M44 34l8 12H42" fill="#A78BFA"/><path d="M26 42h12l-6 16z" fill="#F97316"/>',
+ Diamond:'<path d="M18 10h28l12 14-26 32L6 24z" fill="#67E8F9"/><path d="M6 24h52M18 10l14 46 14-46M24 24l8-14 8 14" stroke="#0E7490" stroke-width="2" fill="none" opacity=".5"/>'};
+const burst=(el,x,y)=>{if(RM)return;for(let i=0;i<14;i++){const s=document.createElement('i');s.className='spark';const a=Math.random()*6.28,r=40+Math.random()*50;s.style.cssText=`left:${x}px;top:${y}px;background:${['#A78BFA','#FBBF24','#F472B6','#22C55E'][i%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;el.append(s);setTimeout(()=>s.remove(),950)}};
+const gift=$('#gift'),app=$('#app'),gk=Object.keys(G);let gi=3;
+const flyGift=()=>{if(RM)return;gift.innerHTML=G[gk[gi++%gk.length]];gift.classList.remove('fly');void gift.offsetWidth;gift.classList.add('fly');setTimeout(()=>{const r=app.getBoundingClientRect();burst(app,r.width*.5,r.height*.38)},1400)};
+
+/* run the room only while it is on screen */
+let pk=0,heroOn=true;
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting}).observe(app);
+if(!RM){setInterval(()=>{if(heroOn&&!document.hidden)PLAN[pk++%PLAN.length]()},2300);
+ setInterval(()=>{if(heroOn)setTalk(Math.random()>.35)},700)}
+
+/* hero tilt flattens as you scroll, follows the mouse */
+const stage=$('#stage');
+if(!RM&&matchMedia('(min-width:761px)').matches){
+ addEventListener('scroll',()=>{const r=stage.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight*.9)));app.style.transform=`rotateX(${8*(1-p)}deg)`},{passive:true})}
+
+/* strip */
+const cats=['Asia','Middle East','Europe','America','Music and Entertainment','Educational','Українська','العربية','English','Español','Deutsch','Türkçe','Français','日本語','Polski','Português'];
+$('#track').innerHTML=[...cats,...cats].map(c=>`<span>${esc(c)}</span>`).join('');
+
+/* ---------- tour: the app shell with Reels / Streamers / Rooms ---------- */
+const TABS=[['Reels','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>'],['Streamers','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>'],['Rooms','<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>']];
+const ROOMS=[['Late Night Music','Music and Entertainment','English','G','Mira',24,4,'Chill sets, open mic after midnight.'],['Kyiv Coffee Talk','Europe','Українська','G','Oksana',31,2,'Morning coffee and easy conversation, all welcome.'],['Arabic Poetry Nights','Middle East','العربية','G','Karim',18,1,'Read your favourite verses or just listen in.'],['Tokyo After Hours','Asia','日本語','R','Ren',42,5,'Night owls, games talk and city stories.'],['English Practice Club','Educational','English','G','Grace',27,3,'Practise speaking with friendly people from everywhere.'],['NYC Hangout','America','English','R','Jay',36,4,'Loud, fun and always awake.']];
+const roomsS=()=>`<div class="ttl"><b>Rooms</b><span class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search rooms</span><span class="pill fill">+ Create room</span></div>
+<div class="cchips"><span class="cc on">All</span>${['Asia','Middle East','Europe','America','Music and Entertainment','Educational'].map(c=>`<span class="cc">${c}</span>`).join('')}</div>
+<div class="rgrid">${ROOMS.slice(0,4).map((r,i)=>`<div class="rc"><div class="t"><span class="pc" style="background:linear-gradient(135deg,${COL[i][0]},${COL[i][1]})"></span><span>${esc(r[0])}</span><span class="rb ${r[3].toLowerCase()}">${r[3]}</span></div><p>${esc(r[7])}</p><div class="ft"><span>${esc(r[1])} · ${esc(r[2])}<br>Owner: ${esc(r[4])}</span><span style="text-align:right"><span class="cams"><svg class="camic" width="13" height="13" viewBox="0 0 24 24" fill="#EF4444"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>${r[6]}</span><br><b style="color:var(--ink)">${r[5]} / 60</b><span class="bar" style="display:block"><i style="width:${r[5]/60*100}%"></i></span></span></div></div>`).join('')}</div>`;
+const reelS=()=>`<div class="reel">${person('Sana',1)}<div class="side"><span class="heart"><svg width="20" height="20" viewBox="0 0 24 24" fill="#EC4899"><path d="M12 21s-8-5-8-11a5 5 0 018-4 5 5 0 018 4c0 6-8 11-8 11z"/></svg></span>2.4k<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>186<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg></span>Share</div><div class="cap"><b>${avatar('Sana',26)}Sana<span class="fl">Follow</span></b>Tonight's sunset session. Catch me live in Late Night Music.</div></div>`;
+const STR=[['Mira','Late Night Music','G','42 min'],['Ren','Tokyo After Hours','R','1 h 05'],['Oksana','Kyiv Coffee Talk','G','18 min'],['Jay','NYC Hangout','R','27 min']];
+const strS=()=>`<div class="ttl"><b>Streamers</b><span class="srch">Live now · ${STR.length * 31}</span></div><div class="sgrid2">${STR.map(s=>`<div class="sc2"><div class="pv">${person(s[0])}<span class="live"><svg class="camic" width="12" height="12" viewBox="0 0 24 24" fill="#EF4444"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg>LIVE</span><span class="rb ${s[2].toLowerCase()}">${s[2]}</span></div><b>${esc(s[0])}</b><div class="mt"><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4h10v17M14 7h6v14M10 12h.01"/></svg>${esc(s[1])}</span><span class="tm">${s[3]}</span></div></div>`).join('')}</div>`;
+const STEPS=[[2,'Find your room in seconds.','Browse rooms by region or by topic, filter by language, and jump straight in. Every card shows its rating, who owns it and how full it is.',['Asia, Middle East, Europe, America, Music and Entertainment, Educational','Up to 60 people per room','Start your own room any time'],roomsS],
+[0,'Short videos from your people.','A vertical feed of clips from the creators you follow and the rooms you love.',['Like, comment and share','Tap a creator to open their profile','Followers hear when you go live'],reelS],
+[1,'See who\'s streaming, right now.','Every live camera in one place, with the room it\'s in, its rating and how long it has been on.',['One tap takes you into the room','G and R ratings on every card','Watch up to 5 cameras at once inside a room'],strS]];
+$('#steps').innerHTML=STEPS.map((s,i)=>`<div class="step" data-i="${i}"><span class="k">${TABS[s[0]][1]}${TABS[s[0]][0]}</span><h3>${s[1]}</h3><p class="lead">${s[2]}</p><ul>${s[3].map(l=>`<li>${l}</li>`).join('')}</ul><div class="inl card"><div class="shell"><div class="views"><div class="screen">${s[4]()}</div></div></div></div></div>`).join('');
+$('#shell').innerHTML=`<div class="tbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lg"><svg viewBox="0 0 1024 1024" width="22" height="22"><use href="#vx"/></svg>Voxo Chat</span><span class="tabs">${TABS.map((t,i)=>`<span class="tab" data-t="${i}">${t[1]}${t[0]}</span>`).join('')}</span><span class="me"></span></div><div class="views">${STEPS.map((s,i)=>`<div class="screen${i?'':' act'}">${s[4]()}</div>`).join('')}</div>`;
+const steps=[...document.querySelectorAll('.step')],scr=[...document.querySelectorAll('#shell .screen')],tabs=[...document.querySelectorAll('#shell .tab')];
+const showStep=i=>{steps.forEach((s,j)=>s.classList.toggle('act',j===i));scr.forEach((s,j)=>s.classList.toggle('act',j===i));tabs.forEach(t=>t.classList.toggle('on',+t.dataset.t===STEPS[i][0]))};
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)showStep(+e.target.dataset.i)}),{rootMargin:'-48% 0px -48% 0px'});
+steps.forEach(s=>so.observe(s));showStep(0);
+
+/* ranks, same icons as the member list */
+const R=[['Mira','owner','Owner','Full control of the room. Only the owner can undo the owner\'s actions.'],['DJ Nova','sa','Superadmin','Everything except room settings and appointing staff.'],['Theo','ad','Admin','Mutes and kicks to keep the chat clean.'],['Sana','','Member','Hangs out, talks, plays and sends gifts.']];
+$('#ranks').innerHTML=`<div class="rh">In this room<small>Ranked from top to bottom</small></div>`+R.map((r,i)=>`<div class="rank" style="transition-delay:${i*.15}s">${avatar(r[0],38,'on')}<span class="who"><b>${esc(r[0])}<span class="rb ${r[1]==='owner'?'r':'g'}" style="${r[1]==='owner'?'':r[1]?'color:#A78BFA;background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.5)':'color:#A1A1AA;background:rgba(161,161,170,.1);border-color:rgba(161,161,170,.4)'}">${r[2]}</span></b><small>${r[3]}</small></span><span class="ri">${r[1]==='owner'?ICON.crown:r[1]==='sa'?ICON.sa:r[1]==='ad'?ICON.ad:''}</span></div>`).join('');
+
+/* XO: Red plays X, Blue plays O */
+const board=$('#board');
+board.innerHTML=Array.from({length:9},()=>'<div class="cell"></div>').join('')+'<svg class="wl" id="wl" viewBox="0 0 300 300"><line id="wln"/></svg>';
+const cells=[...board.querySelectorAll('.cell')],wl=$('#wl'),wln=$('#wln');
+const X='<svg viewBox="0 0 40 40" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round"><path pathLength="100" d="M8 8l24 24"/><path pathLength="100" d="M32 8L8 32" style="animation-delay:.2s"/></svg>';
+const O='<svg viewBox="0 0 40 40" fill="none" stroke="#3B82F6" stroke-width="6"><circle pathLength="100" cx="20" cy="20" r="13"/></svg>';
+const GAMES=[{m:[4,0,2,6,3,5,1,7,8],w:null},{m:[4,1,0,8,6,3,2],w:[6,4,2],t:'X'},{m:[0,4,8,2,6,3,5,7,1],w:null},{m:[4,0,5,3,7,6],w:[0,3,6],t:'O'},{m:[0,4,1,2,6,3,5,8],w:[0,4,8],t:'O'}];
+const sc={X:0,O:0};let gn=0;
+const pos=i=>[50+(i%3)*100,50+Math.floor(i/3)*100];
+const play=()=>{const g=GAMES[gn++%GAMES.length];cells.forEach(c=>c.innerHTML='');wl.classList.remove('go');let k=0;
+ const tick=()=>{if(k<g.m.length){cells[g.m[k]].innerHTML=k%2?O:X;k++;setTimeout(tick,650)}else{if(g.w){const a=pos(g.w[0]),b=pos(g.w[2]);wln.setAttribute('x1',a[0]);wln.setAttribute('y1',a[1]);wln.setAttribute('x2',b[0]);wln.setAttribute('y2',b[1]);wln.style.stroke=g.t==='X'?'#FCA5A5':'#93C5FD';requestAnimationFrame(()=>wl.classList.add('go'));sc[g.t]++;$('#sx').textContent=sc.X;$('#so').textContent=sc.O}setTimeout(play,2600)}};tick()};
+let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;play()}}).observe(board);
+
+/* gift buttons */
+$('#gifts').innerHTML=gk.map(k=>`<button class="gb" type="button" aria-label="${k}"><svg viewBox="0 0 64 64">${G[k]}</svg><small>${k}</small></button>`).join('');
+document.querySelectorAll('.gb').forEach(b=>{const f=()=>{const r=b.getBoundingClientRect();burst(b,r.width/2,r.height/2.4)};b.addEventListener('click',f);b.addEventListener('mouseenter',f)});
+
+/* safety */
+const S=[['18+ only','Date of birth at sign-up, and nobody under 18 can register.','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10v6M12 10h4v6h-4zM12 13h4"/>'],
+['G and R ratings','Every room is clearly rated, so you always know what you\'re walking into.','<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/>'],
+['Report and block everything','Any user, message, room, reel or camera, in two taps.','<path d="M4 21V4h12l-2 4 2 4H4"/>'],
+['AI moderation','Cameras and reels are screened automatically, and nudity is removed in every room.','<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>'],
+['Two-factor sign-in','Protect your account with an authenticator app or a passkey.','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'],
+['Room-level control','Owners and admins mute, kick and ban, with every action enforced on our servers.','<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/>']];
+$('#sgrid').innerHTML=S.map((s,i)=>`<div class="card sc rv" style="transition-delay:${(i%3)*.08}s"><span class="si"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${s[2]}</svg></span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+/* timeline */
+const tl=$('#tl'),tlf=$('#tlf'),ms=[...tl.querySelectorAll('.ms')];
+const tlUp=()=>{const r=tl.getBoundingClientRect(),vert=innerWidth<=700;let p=(innerHeight*.75-r.top)/(r.height+innerHeight*.2);p=Math.max(0,Math.min(1,p));tlf.style.transform=vert?`scaleY(${p})`:`scaleX(${p})`;ms.forEach((m,i)=>m.classList.toggle('lit',p>=i/2.2))};
+if(RM){tlf.style.transform='none';ms.forEach(m=>m.classList.add('lit'))}else{addEventListener('scroll',tlUp,{passive:true});addEventListener('resize',tlUp);tlUp()}
+
+/* reveal */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#ranks,#safety>.wrap>div:first-child').forEach(el=>ro.observe(el));
+
+/* form */
+$('#wf').addEventListener('submit',e=>{e.preventDefault();const em=$('#em').value.trim(),er=$('#err');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){er.textContent='Please enter a valid email address.';$('#em').focus();return}
+ if(!$('#age').checked){er.textContent='VoxoChat is for adults only. Please confirm you are 18 or older.';return}
+ if(!$('#pp').checked){er.textContent='Please accept the Privacy Policy to join.';return}
+ const box=$('#formbox');box.innerHTML='<div class="ok"><svg width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="rgba(34,197,94,.15)"/><path d="M17 29l7 7 15-16" stroke="#22C55E" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 style="font-size:22px;font-weight:800">You\'re on the list.</h3><p class="lead" style="margin:10px auto 0">Check your inbox to confirm your email. We\'ll send your invite when the Windows beta opens.</p></div>';
+ const r=box.getBoundingClientRect();burst(box,r.width/2,60)});
+}
+</script>
+</Base>
