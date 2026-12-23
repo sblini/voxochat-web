@@ -1,12 +1,18 @@
 # Voxo Chat website
 
-The public website for voxochat.com, built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
+The public website for voxochat.com, built with [Astro](https://astro.build) and hosted on Cloudflare.
 
-## Pages
+## Where things are
 
-- `src/pages/index.astro`: the landing page
-- `src/layouts/Base.astro`: shared page head (title, description, fonts, global styles)
-- `public/`: files served as they are (favicon, security headers in `_headers`)
+- `src/sections/`: the text and layout of each page, one file per page, in English
+- `src/i18n/`: the French, Arabic and Spanish text. Each line is "English": "translation". If you change an English sentence in a page, change it here too, or that sentence shows in English
+- `src/site.config.js`: the Windows and Android download links. Empty means the button says "Coming soon"
+- `src/app.js`: prices, gifts, plans and the interactive parts
+- `src/lib/pages.js`: page addresses and the menu
+- `src/styles.css`: colours, fonts and shared looks
+- `public/m/`: gifts, stickers and films
+
+Addresses: `/rooms/` is English, `/fr/rooms/`, `/ar/rooms/` and `/es/rooms/` are the others.
 
 ## Run it on your PC
 
@@ -34,5 +40,5 @@ Cloudflare Pages settings:
 
 ## Notes
 
-- The waitlist form does not save anything yet. Connect it to Brevo or Mailchimp (double opt-in) before launch.
-- Everything in the hero room (people, names, messages) is an illustration, never real user content.
+- Everything in the sample rooms (names, messages, reels) is made up, never real user content.
+- Still to add before launch: download links, final room prices, Privacy policy and Terms.

@@ -1,0 +1,14 @@
+---
+// Every page in every language: /rooms/, /fr/rooms/, /ar/rooms/, /es/rooms/ and so on.
+import Base from '../layouts/Base.astro';
+import { LANGS, PAGES, path, section } from '../lib/pages.js';
+export function getStaticPaths() {
+  return Object.keys(LANGS).flatMap((lang) => Object.keys(PAGES).map((page) => ({
+    params: { slug: path(lang, page).slice(1, -1) || undefined },
+    props: { lang, page },
+  })));
+}
+const { lang, page } = Astro.props;
+const { html, title, description } = section(page, lang);
+---
+<Base {lang} {page} {title} {description}><section class="page" id={`p-${page}`} set:html={html} /></Base>

@@ -1,0 +1,25 @@
+<style>
+.talk{display:grid;place-items:center;gap:22px;text-align:center;user-select:none;-webkit-user-select:none}
+#hold{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;border:0;background:#fff;color:#2A1065;display:grid;place-content:center;justify-items:center;gap:8px;font-weight:800;font-size:20px;position:relative;touch-action:none;transition:background .15s,color .15s,transform .15s}
+#hold svg{width:74px;height:74px}#hold::before,#hold::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #fff;opacity:.28;transform:scale(1.13)}#hold::after{transform:scale(1.27);opacity:.13}
+#hold.on{background:#22C55E;color:#04260F;transform:scale(.97)}#hold.on::before{animation:rg .9s ease-out infinite}#hold.on::after{animation:rg .9s .3s ease-out infinite}@keyframes rg{from{transform:scale(1);opacity:.8}to{transform:scale(1.4);opacity:0}}
+.wave{display:flex;align-items:center;gap:5px;height:54px;margin-top:14px}.wave i{width:6px;height:8px;border-radius:9px;background:#fff;opacity:.4}.wave.on i{background:#4ADE80;opacity:1;animation:wv .5s ease-in-out infinite alternate}@keyframes wv{to{height:52px}}
+kbd{font:inherit;font-weight:800;border:2px solid currentColor;border-radius:8px;padding:1px 9px}
+.lay{display:grid;gap:8px;height:clamp(260px,32vw,400px)}.lay i{border-radius:16px;background:var(--c);display:grid;place-items:center;overflow:hidden;min-height:0}.lay img{height:86%;min-height:0;object-fit:contain}
+</style>
+<div class="hero deep"><div class="w"><div><h1>Your voice, clear from the first word</h1><p class="lead">Hold a key and talk, or take the mic and keep it. Voxo sends your voice in stereo and leaves music alone.</p><div class="row cta" data-dl></div></div>
+<div class="talk"><button id="hold"><svg><use href="#mic"/></svg><span>Hold to talk</span></button><div class="wave" id="wave" aria-hidden="true"></div><p class="muted">On a PC, hold <kbd>Ctrl</kbd> in the app. This one is a demo and records nothing.</p></div></div></div>
+<div class="band"><div class="w"><div class="head"><h2>On the mic</h2></div><dl class="facts">
+<div><dt>Take mic, release mic</dt><dd>If a seat is free, it's yours until you give it back. If not, raise your hand and people see the order.</dd></div>
+<div><dt>One or two speakers</dt><dd>The owner and superadmins can open a second mic, so two people can sing or talk together.</dd></div>
+<div><dt>Choose your talk key</dt><dd>Ctrl to start with. Change it to Alt or F1 to F12, or turn it off. It never opens while you're typing.</dd></div>
+<div><dt>Hear yourself first</dt><dd>The mic test plays your own voice back the way others hear it. Nothing leaves your PC.</dd></div>
+<div><dt>Survives a bad connection</dt><dd>If your internet drops for a moment, you keep your place on the mic.</dd></div>
+<div><dt>Volume for each person</dt><dd>Turn one speaker up or down just for you. Nobody else notices.</dd></div>
+</dl></div></div>
+<div class="band soft"><div class="w split"><div><h2>Made for singing and playing too</h2><p class="lead">Many apps mistake music for noise and strip out the bass. Voxo hears when stereo music comes in and sends it as it is.</p></div>
+<dl class="facts" style="grid-template-columns:minmax(0,1fr)"><div><dt>Play straight from your PC</dt><dd>Use Stereo Mix, a mixer or a sound card. Voxo follows when you switch device in Windows.</dd></div><div><dt>Works with 5.1 and 7.1 sound cards</dt><dd>And if your mic fills only one side, people still hear you on both.</dd></div><div><dt>Stronger sound in subscribed rooms</dt><dd>128 kbps with loss protection, in place of 64 kbps in free rooms.</dd></div></dl></div></div>
+<div class="band"><div class="w"><div class="head"><h2>Cameras, your way</h2><p>Pick how many you want on screen. Free members can watch 2 at once, Plus 4, and Premium and Signature every one.</p></div>
+<div class="chips" id="laych" style="margin-bottom:18px"></div><div class="lay" id="lay"></div>
+<dl class="facts" style="margin-top:44px"><div><dt>See who's watching</dt><dd>When someone opens your camera, the room chat tells you, and only you.</dd></div><div><dt>Likes and Golden Stars</dt><dd>People can tap hearts on a camera. Golden Stars fill a bar on its side, with goals at 100, 500, 1,000 and on.</dd></div><div><dt>Look your best</dt><dd>Test and adjust your camera before you go live.</dd></div><div><dt>Easy on a phone</dt><dd>Show three small cameras, two bigger ones or one large. Hold a camera to move it.</dd></div></dl></div></div>
+<div class="w" style="padding-bottom:clamp(56px,7vw,96px)"><div class="next"><a href="#games">Games and battles<svg width="26" height="26"><use href="#ar"/></svg></a><a href="#plans">Plans<svg width="26" height="26"><use href="#ar"/></svg></a></div></div>

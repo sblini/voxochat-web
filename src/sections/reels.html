@@ -1,0 +1,19 @@
+<style>
+.reelf{background:light-dark(#E6D9FF,#26124F)}
+.phone{width:min(320px,100%);margin-inline:auto;aspect-ratio:9/18.200;border-radius:46px;background:#0B0714;padding:10px;box-shadow:0 40px 80px -30px rgba(30,5,90,.6)}
+.rl{height:100%;border-radius:37px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.rl article{height:100%;scroll-snap-align:start;position:relative;background:var(--c);color:#fff;display:grid;place-items:center;overflow:hidden}.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.rl article>img{width:88%}
+.rl .cap{position:absolute;inset-inline:16px 70px;bottom:22px;text-shadow:0 1px 8px rgba(0,0,0,.7);font-size:14.5px;line-height:1.4}.rl .cap b{display:block;font-size:16px}
+.rl .act{position:absolute;inset-inline-end:12px;bottom:24px;display:grid;gap:14px;justify-items:center;font-size:13px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.7)}.rl .act button{background:rgba(0,0,0,.32);border:0;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;color:#fff;padding:0;margin-bottom:-8px}.act svg{width:25px;height:25px}.act .on{color:#FF4D79}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:24px;overflow:hidden}.posts i{aspect-ratio:1;background:var(--c);display:grid;place-items:center}.posts img{width:80%}
+.stor{display:flex;gap:14px;overflow-x:auto;padding:4px;scrollbar-width:none}.stor div{flex:none;text-align:center;font-weight:600;font-size:14px}.stor .spr{width:78px;border-radius:50%;background-color:var(--c);box-shadow:0 0 0 3px var(--bg),0 0 0 6px #B045F0;margin:6px 6px 12px}
+</style>
+<div class="hero reelf"><div class="w"><div><h1>Reels, posts and stories</h1><p class="lead">Swipe through short videos picked for you, post your own, and share the best ones with friends in chat.</p><div class="row cta" data-dl></div></div><div><div class="phone"><div class="rl" id="rl" tabindex="0" aria-label="Sample reels, swipe up"></div></div><p class="note" style="text-align:center">Swipe up. Sample reels.</p></div></div></div>
+<div class="band"><div class="w"><div class="head"><h2>For You learns what you like</h2></div><dl class="facts">
+<div><dt>It follows your taste</dt><dd>What you finish, replay, like and share shapes what comes next. "Not interested" works too.</dd></div>
+<div><dt>New creators get a fair start</dt><dd>Fresh reels with few viewers are shown to people, so a good first post can travel.</dd></div>
+<div><dt>Close to home</dt><dd>Reels in your language and from your country come up more often. Change the place any time in Settings.</dd></div>
+<div><dt>Start over when you want</dt><dd>Reset For You with one button and it begins again, like a new account.</dd></div></dl></div></div>
+<div class="band soft"><div class="w split"><div class="posts" id="posts"></div><div><h2>Photo posts on your profile</h2><p class="lead">Share 1 to 10 photos in one post, square, upright or wide. Add hashtags, tag up to 10 friends, and choose who can see it.</p><p class="note">Location details inside your photos are removed before they leave your device.</p></div></div></div>
+<div class="band"><div class="w"><div class="head"><h2>Stories last 24 hours</h2><p>Post a few words or a short video, up to 30 seconds. You can see who viewed it.</p></div><div class="stor" id="stor"></div></div></div>
+<div class="w" style="padding-bottom:clamp(56px,7vw,96px)"><div class="next"><a href="#stickers">Stickers<svg width="26" height="26"><use href="#ar"/></svg></a><a href="#rooms">Rooms<svg width="26" height="26"><use href="#ar"/></svg></a></div></div>

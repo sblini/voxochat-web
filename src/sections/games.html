@@ -1,0 +1,27 @@
+<style>
+.duel{background:linear-gradient(100deg,#B3123F 0 50%,#0B4FB8 50%);color:#fff;padding-block:clamp(36px,5vw,68px);text-align:center;--mu:#fff}
+.duel .lead{margin-inline:auto}.arena{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.pl{position:relative;border-radius:26px;overflow:hidden;background:rgba(0,0,0,.24);height:clamp(230px,31vw,380px);display:grid;place-items:end center}.pl img{height:88%;width:auto;object-fit:contain;transition:transform .2s}.pl.hit img{transform:scale(1.09)}
+.pl b{position:absolute;top:14px;font-size:clamp(24px,4vw,46px);letter-spacing:-.03em;font-weight:800}.pl span{position:absolute;top:clamp(48px,6vw,70px);font-weight:700;background:rgba(0,0,0,.34);padding:2px 12px;border-radius:99px}
+.pl.r b,.pl.r span{inset-inline-start:18px}.pl.b b,.pl.b span{inset-inline-end:18px}[dir=rtl] .duel{background:linear-gradient(-100deg,#B3123F 0 50%,#0B4FB8 50%)}
+.pl .fg{position:absolute;width:88px;height:auto;bottom:0;animation:fg .9s ease-in both}@keyframes fg{0%{transform:translateY(110px) scale(.5)}60%{transform:translateY(-90px) scale(1.2)}100%{transform:translateY(-110px) scale(.2);opacity:0}}
+.tug{height:26px;border-radius:99px;background:#38BDF8;overflow:hidden;margin:14px 0;box-shadow:0 0 0 4px rgba(0,0,0,.25)}.tug i{display:block;height:100%;width:50%;background:#FF5C7F;transition:width .5s cubic-bezier(.2,1.3,.4,1);border-inline-end:5px solid #fff}
+.clk{font-size:22px;font-weight:800}.duel .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.heat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}.heat div{border-radius:20px;color:#fff;background:var(--c);padding:18px;height:var(--h);display:flex;flex-direction:column;justify-content:flex-end}.heat b{font-size:clamp(16px,1.9vw,22px)}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(340px,100%);margin-inline:auto}.xo button{aspect-ratio:1;border:0;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);font-size:60px;font-weight:800;line-height:1;padding:0}.xo .X{color:#F43F5E}.xo .O{color:#2F80ED}
+@media(max-width:620px){.heat{grid-template-columns:minmax(0,1fr);gap:8px}.heat div{height:auto;width:var(--h2);flex-direction:row;justify-content:space-between;padding:14px 16px}}
+</style>
+<div class="duel"><div class="w"><h1>Gift battles, decided by the room</h1><p class="lead">Two players face off. Every gift fills its player's side, and the bigger side wins when time runs out.</p>
+<div class="arena"><div class="pl r" id="pr"><img src="/m/st/vee/thumbs-up.webp" loading="lazy" alt="Vee, the red player"><b id="sr">0</b><span>Vee</span></div><div class="pl b" id="pb"><img src="/m/st/pip/yes.webp" loading="lazy" alt="Pip, the blue player"><b id="sb">0</b><span>Pip</span></div></div>
+<div class="tug" aria-hidden="true"><i id="tug"></i></div><p class="clk" id="clk">0:20 left</p>
+<div class="btns" style="margin-top:14px"><button class="btn" id="gr">Send Vee a gift</button><button class="btn" id="gb">Send Pip a gift</button></div>
+<p style="margin-top:14px;font-size:15px">A 20-second demo with sample gifts. Real battles last 3 or 5 minutes.</p></div></div>
+<div class="band"><div class="w"><div class="head"><h2>How a battle goes</h2></div><dl class="facts">
+<div><dt>The room's staff start it</dt><dd>The owner, a superadmin or an admin picks two players and 3 or 5 minutes.</dd></div>
+<div><dt>Both players say yes</dt><dd>They have 20 seconds to accept. Nobody is pulled into a battle.</dd></div>
+<div><dt>Everyone picks a side</dt><dd>Tap a player to send a gift. It pays them exactly as any other gift does.</dd></div>
+<div><dt>Winner takes the confetti</dt><dd>A tie adds 30 seconds, once. Then the winner and each side's top 3 gifters are shown.</dd></div>
+</dl></div></div>
+<div class="band soft"><div class="w"><div class="head"><h2>The more a side gets, the hotter it burns</h2><p>Each player's colours change as their coins add up.</p></div><div class="heat" id="heat"></div></div></div>
+<div class="band"><div class="w split"><div><h2>XO, with the whole room in two teams</h2><p class="lead">A host runs the board while Red and Blue call their moves on the mic or in chat. Teams take turns going first.</p><p class="note">Quiz and tug of war are in the works.</p></div><div><div class="xo" id="xo"></div><p class="note" style="text-align:center" id="xot">Red starts. Tap a square.</p></div></div></div>
+<div class="w" style="padding-bottom:clamp(56px,7vw,96px)"><div class="next"><a href="#gifts">Gifts and coins<svg width="26" height="26"><use href="#ar"/></svg></a><a href="#levels">Levels and the monthly race<svg width="26" height="26"><use href="#ar"/></svg></a></div></div>
