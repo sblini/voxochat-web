@@ -40,6 +40,8 @@ pip:['Pip the penguin','brb cold good-morning good-night hi no on-my-way party p
 boo:['Boo the ghost','boo bye hehe hi hug invisible love miss-you peekaboo scared sleepy spooky'],
 words:['Balloon words','brb bye gg habibi hbd hello lol no omg shukran thanks wow yalla yes'],
 hype:['Hype','applause confetti crown encore heart-fire hundred level-up lit mic-drop mvp rocket trophy'],
+smiley:['Smiley','angry cool in-love kiss laughing party shocked thinking'],
+mouse:['Mouse','angry cheese crying hello love sleepy'],
 strawberry:['Strawberry','cool crying dancing happy hello in-love jumping laughing mad sad sleeping surprised'],
 romantic:['Romantic','beating-heart chocolate-box coffee-for-two cupid-arrow heart-balloons hearts-orbit kiss love-letter love-you ring-box rose shy-heart teddy-hug'],
 music:['Music','boombox cassette dancing-notes drums equalizer guitar headphones microphone on-air piano trumpet vinyl'],
