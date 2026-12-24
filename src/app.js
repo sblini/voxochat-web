@@ -42,6 +42,8 @@ words:['Balloon words','brb bye gg habibi hbd hello lol no omg shukran thanks wo
 hype:['Hype','applause confetti crown encore heart-fire hundred level-up lit mic-drop mvp rocket trophy'],
 smiley:['Smiley','angry cool in-love kiss laughing party shocked thinking'],
 mouse:['Mouse','angry cheese crying hello love sleepy'],
+frog:['Frog','crying dancing happy sad sleeping'],
+max:['Max the gym hero','curl flex groove kiss-bicep lift tired'],
 strawberry:['Strawberry','cool crying dancing happy hello in-love jumping laughing mad sad sleeping surprised'],
 romantic:['Romantic','beating-heart chocolate-box coffee-for-two cupid-arrow heart-balloons hearts-orbit kiss love-letter love-you ring-box rose shy-heart teddy-hug'],
 music:['Music','boombox cassette dancing-notes drums equalizer guitar headphones microphone on-air piano trumpet vinyl'],
