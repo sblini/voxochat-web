@@ -148,3 +148,8 @@ footer h3{font-size:15px;color:#CDBCF5;font-weight:600;letter-spacing:0}footer l
 .bars{display:grid;gap:16px}.bars>div>p{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-bottom:7px;color:inherit}.bars .t{height:34px;border-radius:12px;background:rgba(127,110,170,.2);overflow:hidden}.bars .t i{display:block;height:100%;border-radius:12px;background:var(--c);transition:width .35s}
 #lmenu a{text-decoration:none}img[src*="/m/st/"],img[src*="/m/gift/"]{aspect-ratio:1}
 .btn[aria-disabled=true]{opacity:.72;cursor:default}.btn[aria-disabled=true]:hover{transform:none}
+.wlt{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:clamp(18px,3vw,32px);align-items:center}.wlt h2{font-size:clamp(24px,2.600vw,32px);margin-bottom:6px}
+.buy{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}.buy p{margin:0;flex:1 1 280px}
+.tier .btn{margin-top:auto;background:#fff;color:#1B1030}.tier ul+.btn{margin-top:auto}.tier ul:has(+.btn){margin-bottom:22px}
+#bar .btn{text-align:center}#sheet nav>.btn{color:#fff;margin-bottom:8px}#bar .btn.two{flex:0 1 auto;padding:0 20px}
+@media(max-width:860px){.wlt{grid-template-columns:72px minmax(0,1fr)}.wlt .btn{grid-column:1/-1}}

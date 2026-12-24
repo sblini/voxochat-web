@@ -3,7 +3,7 @@ import fr from '../i18n/fr.json';
 import ar from '../i18n/ar.json';
 import es from '../i18n/es.json';
 import { translator } from './translate.js';
-import { DOWNLOADS } from '../site.config.js';
+import { DOWNLOADS, WALLET } from '../site.config.js';
 
 export const LANGS = { en: 'English', fr: 'Français', ar: 'العربية', es: 'Español' };
 export const CODES = { en: 'EN', fr: 'FR', ar: 'ع', es: 'ES' };
@@ -29,11 +29,18 @@ const button = (os) => DOWNLOADS[os]
   ? `<a class="btn" href="${DOWNLOADS[os]}" download><svg><use href="${ICON[os]}"/></svg>${LABEL[os]}</a>`
   : `<a class="btn" role="link" aria-disabled="true"><svg><use href="${ICON[os]}"/></svg>Coming soon</a>`;
 
+/** A button to the wallet, or nothing while there is no wallet address. */
+const wallet = (to, label) => (WALLET ? `<a class="btn" href="${WALLET}/${to}">${label}</a>` : '');
+const walletBand = () => (WALLET ? `<div class="band"><div class="w"><div class="card wlt"><img src="/m/gift/chest.webp" loading="lazy" alt=""><div><h2>Your wallet on the web</h2><p class="muted">Buy coins, choose a plan, and see your diamonds and your history, on any phone or PC. Log in with the account you use in the app.</p></div>${wallet('', 'Log in to your wallet')}</div></div></div>` : '');
+
 /** A page's HTML in one language, with its title and description for search engines. */
 export function section(name, lang) {
   const say = words(lang);
   let html = file(name)
     .replace(/<!--(windows|android)-->/g, (_, os) => button(os))
+    .replace(/<!--if wallet-->([\s\S]*?)<!--else-->([\s\S]*?)<!--end-->/g, (_, yes, no) => (WALLET ? yes : no))
+    .replace(/<!--wallet band-->/g, walletBand)
+    .replace(/<!--wallet (\S*)\|(.*?)-->/g, (_, to, label) => wallet(to, label))
     .replace(/(<div class="row cta") data-dl>/g, `$1><a class="btn" href="#get"><svg><use href="#pc"/></svg>Download for Windows</a><a class="btn two" href="#get"><svg><use href="#ph"/></svg>Android APK</a>`)
     .replace(/href="#(\w+)"/g, (m, p) => (p in PAGES ? `href="${path(lang, p)}"` : m));
   // Translate the text between tags, and the words in labels; leave styles alone.
