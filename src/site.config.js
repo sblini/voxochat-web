@@ -7,4 +7,5 @@ export const DOWNLOADS = {
 
 // Where people log in to buy coins and plans, without a / at the end, for example 'https://wallet.voxochat.com'.
 // While it is empty, every login and buy button stays hidden.
-export const WALLET = '';
+// This is the TEST wallet (staging: Stripe test mode, no real money). At launch: https://wallet.voxochat.com.
+export const WALLET = 'https://staging-wallet.voxochat.com';
