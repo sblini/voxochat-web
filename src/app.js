@@ -161,7 +161,7 @@ $('#g0').innerHTML=[12,137,265].map(L=>badge(0,L,36)).join(' ');$('#g1').innerHT
 }
 
 /* ---------- earn ---------- */
-const bars=(el,c)=>{el.innerHTML=[['The people who received them',.5,'#06B6D4'],['The room owner',.05,'#FFC940']].map(([t,p,k])=>`<div><p><span>${t}</span><span><i class="dia"></i>${n(c*p)}</span></p><div class="t"><i style="width:${p*100}%;--c:${k}"></i></div></div>`).join('')+'<p class="muted">The rest runs Voxo: servers, safety and support.</p>'};
+const bars=(el,c)=>{el.innerHTML=[['The people who received them',.35,'#06B6D4'],['The room owner',.05,'#FFC940']].map(([t,p,k])=>`<div><p><span>${t}</span><span><i class="dia"></i>${n(c*p)}</span></p><div class="t"><i style="width:${p*100}%;--c:${k}"></i></div></div>`).join('')+'<p class="muted">The rest runs Voxo: servers, safety and support.</p>'};
 $$('[data-bars]').forEach(e=>{const c=+e.dataset.bars;bars(e,c);e.insertAdjacentHTML('afterbegin',`<h3>From ${n(c)} coins of gifts</h3>`)});
 if($('#es')){
 const es=$('#es'),er=()=>{const v=1000*Math.pow(1000,es.value/100),s=Math.pow(10,Math.floor(Math.log10(v))-1),c=Math.round(v/s)*s;$('#ev').textContent=n(c);bars($('#eb'),c)};es.oninput=er;er();
