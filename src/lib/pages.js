@@ -11,7 +11,7 @@ export const CODES = { en: 'EN', fr: 'FR', ar: 'ع', es: 'ES' };
 export const PAGES = { home: '', rooms: 'rooms', voice: 'voice', games: 'games', reels: 'reels', stickers: 'stickers', gifts: 'gifts', levels: 'levels', earn: 'earn', plans: 'plans', safety: 'safety', help: 'help', get: 'download' };
 export const MENU = [
   ['Discover', [['rooms', 'Rooms', 'Voice, chat and cameras together'], ['voice', 'Voice and cameras', 'Hold to talk, up to 3 mics, clear sound'], ['games', 'Games and battles', 'Gift battles and XO'], ['reels', 'Reels', 'Short videos, posts and stories'], ['stickers', 'Stickers', '208, all free']]],
-  ['Gifts and earning', [['gifts', 'Gifts and coins', '49 gifts, and what coins cost'], ['levels', 'Levels', 'Supporter, Star and the monthly race'], ['earn', 'Earn', 'For receivers and room owners']]],
+  ['Gifts and earning', [['gifts', 'Gifts and coins', '48 gifts, and what coins cost'], ['levels', 'Levels', 'Supporter, Star and the monthly race'], ['earn', 'Earn', 'For receivers and room owners']]],
   ['Help', [['safety', 'Safety', 'Rules, privacy and control'], ['help', 'Help', 'Questions and answers']]],
 ];
 export const path = (lang, page) => '/' + [lang === 'en' ? '' : lang, PAGES[page]].filter(Boolean).map((x) => x + '/').join('');

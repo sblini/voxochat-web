@@ -64,8 +64,8 @@ $$('.sg button').forEach(b=>{b.onpointerenter=e=>{if(e.pointerType==='mouse')pla
 }
 
 /* ---------- gifts ---------- */
-const G=`rose Rose 1|heart Heart 5|lollipop Lollipop 10|coffee Latte 15|butterfly Butterfly 20|clover Lucky_clover 30|cupcake Cupcake 50|balloons Balloons 99|teddy Teddy_bear 100|sunflower Sunflower 149|mic Golden_mic 199|luckycat Lucky_cat 249|icecream Ice_cream 299|rainbow Rainbow 349|perfume Perfume 399|guitar Neon_guitar 449|crane Paper_crane 499|lantern Lantern 699|diamond Diamond 999|blossom Cherry_blossom 1099|snowglobe Snow_globe 1299|champagne Champagne 1500|vinyl Vinyl_record 1799|disco Disco_ball 1999|robot Toy_robot 2199|ring Ring 2499|jellyfish Jellyfish 2799|koi Koi_pond 2999|cake Party_cake 3499|crown Crown 3999|hotair Hot_air_balloons 4499|fireworks Fireworks 4999|aurora Aurora 5999|chest Treasure_chest 6999|whale Whale 7999|ferris Ferris_wheel 8999|rocket Rocket 9999|yacht Yacht 10999|supercar Supercar 12999|castle Crystal_castle 14999|unicorn Unicorn 16999|phoenix Phoenix 19999|jet Jet_show 21999|dragon Jade_dragon 25999|island Paradise_island 27999|lion Golden_lion 29999|universe Universe 34999|bear The_Colossus 39999|alpha The_Alpha 44999`.split('|').map(x=>{const[i,t,p]=x.split(' ');return{i,t:t.replace(/_/g,' '),p:+p}});
-const FILM=new Set('rose heart teddy crown whale supercar unicorn phoenix dragon lion bear alpha'.split(' '));
+const G=`rose Rose 1|heart Heart 5|lollipop Lollipop 10|coffee Latte 15|butterfly Butterfly 20|clover Lucky_clover 30|cupcake Cupcake 50|balloons Balloons 99|teddy Teddy_bear 100|sunflower Sunflower 149|mic Golden_mic 199|luckycat Lucky_cat 249|icecream Ice_cream 299|rainbow Rainbow 349|perfume Perfume 399|guitar Neon_guitar 449|crane Paper_crane 499|lantern Lantern 699|diamond Diamond 999|blossom Cherry_blossom 1099|snowglobe Snow_globe 1299|champagne Champagne 1500|vinyl Vinyl_record 1799|disco Disco_ball 1999|robot Toy_robot 2199|ring Ring 2499|jellyfish Jellyfish 2799|koi Koi_pond 2999|cake Party_cake 3499|crown Crown 3999|hotair Hot_air_balloons 4499|fireworks Fireworks 4999|aurora Aurora 5999|chest Treasure_chest 6999|whale Whale 7999|ferris Ferris_wheel 8999|rocket Rocket 9999|yacht Yacht 10999|supercar Supercar 12999|castle Crystal_castle 14999|unicorn Unicorn 16999|phoenix Phoenix 19999|jet Jet_show 21999|dragon Jade_dragon 25999|island Paradise_island 27999|universe Universe 34999|bear The_Colossus 39999|alpha The_Alpha 44999`.split('|').map(x=>{const[i,t,p]=x.split(' ');return{i,t:t.replace(/_/g,' '),p:+p}});
+const FILM=new Set('rose heart teddy crown whale supercar unicorn phoenix dragon bear alpha'.split(' '));
 if($('#gg')){
 const BANDS=[['All',0,1e9],['Up to 500',0,500],['500 to 3,500',501,3499],['Big gifts, 3,500 and up',3500,1e9]];
 const grid=k=>{$('#gg').innerHTML=G.filter(g=>g.p>=BANDS[k][1]&&g.p<=BANDS[k][2]).map(g=>`<button data-g="${g.i}" class="${FILM.has(g.i)?'f':''}"><img src="/m/gift/${g.i}.webp" loading="lazy" alt="">${g.t}<small><i class="coin"></i>${n(g.p)}</small></button>`).join('')};
@@ -95,7 +95,7 @@ $$('[data-room=rooms] .room').forEach(r=>{r.style.gridTemplateColumns='minmax(0,
 }
 
 if($('#tray')){
-const TR=['golden_star','heart','crown','phoenix','lion','alpha'],room=$('[data-room=home] .room'),chat=$('.chat',room),vid=$('video',room);let ft,bt;
+const TR=['golden_star','heart','crown','phoenix','dragon','alpha'],room=$('[data-room=home] .room'),chat=$('.chat',room),vid=$('video',room);let ft,bt;
 $('#tray').innerHTML=TR.map(i=>{const g=G.find(x=>x.i===i)||{i,t:'Golden Star',p:1};return`<button data-g="${i}"><img src="/m/gift/${i}.webp" loading="lazy" alt="">${g.t}<small>${n(g.p)}</small></button>`}).join('');
 let used=0;const send=i=>{used=1;const g=G.find(x=>x.i===i)||{t:'Golden Star',p:1};
  chat.insertAdjacentHTML('beforeend',`<div class="msg gift"><img src="/m/gift/${i}.webp" loading="lazy" alt=""><p><b>You</b>sent Vee ${g.t}</p></div>`);while(chat.children.length>5)chat.firstChild.remove();
@@ -103,7 +103,7 @@ let used=0;const send=i=>{used=1;const g=G.find(x=>x.i===i)||{t:'Golden Star',p:
  if(i==='alpha'){vid.currentTime=0;room.classList.add('big');if(!calm)vid.play().catch(()=>{});setTimeout(()=>room.classList.contains('big')&&room.classList.add('shake'),3150);bt=setTimeout(()=>room.classList.remove('big','shake'),9200);return}
  const f=new Image;f.alt='';f.className='fly';
  if(i==='golden_star'){f.classList.add('star');f.src='/m/gift/golden_star.webp';room.append(f);setTimeout(()=>f.remove(),1800);return}
- f.src=`/m/film/${i}.webp`;room.append(f);clearTimeout(ft);ft=setTimeout(()=>f.remove(),{heart:3200,crown:4400,phoenix:7000,lion:8000}[i])};
+ f.src=`/m/film/${i}.webp`;room.append(f);clearTimeout(ft);ft=setTimeout(()=>f.remove(),{heart:3200,crown:4400,phoenix:7000,dragon:8000}[i])};
 $('#tray').onclick=e=>{const b=e.target.closest('button');if(b)send(b.dataset.g)};
 if(!calm)setTimeout(()=>{if(!used&&$('#tray'))send('alpha')},1400);
 }
@@ -126,7 +126,7 @@ $('#laych').onclick=e=>{const b=e.target.closest('button');if(b){press($('#laych
 
 /* ---------- battle and XO ---------- */
 if($('#tug')){
-const S={r:0,b:0,t:20,on:0,tm:0};const bg=[['rose',1],['crown',3999],['teddy',100],['phoenix',19999],['lion',29999],['ring',2499],['rocket',9999]];
+const S={r:0,b:0,t:20,on:0,tm:0};const bg=[['rose',1],['crown',3999],['teddy',100],['phoenix',19999],['dragon',25999],['ring',2499],['rocket',9999]];
 const paint=()=>{$('#sr').textContent=n(S.r);$('#sb').textContent=n(S.b);const a=Math.sqrt(S.r+50),b=Math.sqrt(S.b+50);$('#tug').style.width=Math.min(92,Math.max(8,a/(a+b)*100))+'%'};
 const hit=s=>{if(!S.on){S.r=S.b=0;S.t=20;S.on=1;S.tm=setInterval(()=>{S.t--;$('#clk').textContent=`0:${String(S.t).padStart(2,'0')} left`;if(S.t<=0){clearInterval(S.tm);S.on=0;$('#clk').textContent=(S.r===S.b?"It's a draw.":(S.r>S.b?'Vee':'Pip')+' wins!')+' Send a gift to play again.'}},1000)}
  const g=bg[Math.random()*bg.length|0],p=s==='r'?$('#pr'):$('#pb');S[s]+=g[1];paint();p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),200);const i=new Image;i.src=`/m/gift/${g[0]}.webp`;i.alt='';i.className='fg';i.style.left=20+Math.random()*45+'%';p.append(i);setTimeout(()=>i.remove(),900)};
