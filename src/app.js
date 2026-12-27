@@ -95,7 +95,7 @@ if($('#tray')){
 const TR=['golden_star','heart','crown','phoenix','dragon','alpha'],room=$('[data-room=home] .room'),chat=$('.chat',room),vid=$('.film',room);let ft,bt;
 $('#tray').innerHTML=TR.map(i=>{const g=G.find(x=>x.i===i)||{i,t:'Golden Star',p:1};return`<button data-g="${i}"><img src="/m/gift/${i}.webp" loading="lazy" alt="">${g.t}<small>${n(g.p)}</small></button>`}).join('');
 let used=0;const send=i=>{used=1;const g=G.find(x=>x.i===i)||{t:'Golden Star',p:1};
- chat.insertAdjacentHTML('beforeend',`<div class="msg gift"><img src="/m/gift/${i}.webp" loading="lazy" alt=""><p><b>You</b>sent Maya ${g.t}</p></div>`);while(chat.children.length>5)chat.firstChild.remove();
+ chat.insertAdjacentHTML('beforeend',`<div class="msg gift"><img src="/m/gift/${i}.webp" loading="lazy" alt=""><p><b>You</b>sent Maya ${g.t}</p></div>`);while(chat.children.length>8)chat.firstChild.remove();
  $$('.fly:not(.star)',room).forEach(x=>x.remove());clearTimeout(bt);room.classList.remove('big','shake');vid.pause();
  if(i==='alpha'){vid.currentTime=0;room.classList.add('big');if(!calm)vid.play().catch(()=>{});setTimeout(()=>room.classList.contains('big')&&room.classList.add('shake'),3150);bt=setTimeout(()=>room.classList.remove('big','shake'),9200);return}
  const f=new Image;f.alt='';f.className='fly';
