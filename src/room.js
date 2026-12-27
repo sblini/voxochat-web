@@ -46,8 +46,7 @@ const of=p=>PEOPLE[p]||REST[p];
 const role=p=>{const r=of(p).role;return r==='owner'?`<u class="ro ow">${i('crown')}</u>`:r==='super'?`<u class="ro su">${i('police')}</u>`:r==='admin'?`<u class="ro ad">${i('shield')}</u>`:''};
 const home=p=>of(p).house?`<span class="hs" title="Regular here">${i('house')}</span>`:'';
 const FILE=(p,e)=>`/m/people/${p.toLowerCase()}.${e}`;
-const PX=[11579595,7397453,'39977028/pexels-photo-39977028/free-photo-of-portrait-of-a-bearded-man-in-casual-attire','35367077/pexels-photo-35367077/free-photo-of-portrait-of-smiling-woman-in-fedora-hat',3156341,7562076,'33970123/pexels-photo-33970123/free-photo-of-portrait-of-a-smiling-man-in-lao-cai-vietnam',7665704,3042160,'33858782/pexels-photo-33858782/free-photo-of-portrait-of-smiling-man-in-lao-cai-vietnam',9159678,'37272329/pexels-photo-37272329/free-photo-of-portrait-of-confident-female-doctor-with-hijab.png',5025111];
-const PIC=k=>{const x=PX[k-1];return`background-size:cover;background-image:url('https://images.pexels.com/photos/${typeof x==='number'?x+'/pexels-photo-'+x+'.jpeg':x.endsWith('.png')?x:x+'.jpeg'}?auto=compress&cs=tinysrgb&w=96&h=96&fit=crop')`}; // PREVIEW ONLY
+const PIC=k=>`background-size:cover;background-image:url(/m/people/c${k}.webp)`;
 const look=p=>{const o=PEOPLE[p];if(o)return`<i style="background-image:url('${FILE(p,'webp')}');background-size:auto ${o.z*100}%;background-position:${o.f}"></i>`;
  if(REST[p].pic)return`<i style="${PIC(REST[p].pic)}"></i>`;const g=GRAD[(p.charCodeAt(0)+p.charCodeAt(1)*3+p.length)%8];return`<i class="lt" data-raw style="background-image:linear-gradient(135deg,${g})">${p[0]}</i>`};
 export const face=(p,on=1)=>`<span class="ph">${look(p)}${on?'<s></s>':''}${role(p)}</span>`;
