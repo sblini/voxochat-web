@@ -37,8 +37,7 @@ const box='<svg class="gb" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11
 const short=k=>k<1000?k:(k/1000).toFixed(1).replace('.0','')+'K';
 const role=p=>PEOPLE[p].role==='owner'?`<u class="ro ow">${i('crown')}</u>`:PEOPLE[p].role==='admin'?`<u class="ro ad">${i('shield')}</u>`:'';
 const home=p=>PEOPLE[p].house?`<span class="hs" title="Regular here">${i('house')}</span>`:'';
-const PX={Maya:['6953425/asmr-relaxing-sounds-woman-youtube-6953425.jpeg','6953425-sd_640_338_25fps'],Leo:['4553934/pexels-photo-4553934.jpeg','4553934-sd_640_360_30fps'],Elena:['6586287/4k-4k-video-adult-adults-only-6586287.jpeg','6586287-sd_640_360_30fps'],Adam:['8135478/pexels-photo-8135478.jpeg','8135478-sd_640_360_25fps'],Mina:['8048249/pexels-photo-8048249.jpeg','8048249-sd_640_360_25fps']};
-const FILE=(p,e)=>e==='webp'?`https://images.pexels.com/videos/${PX[p][0]}?w=480`:`https://videos.pexels.com/video-files/${PX[p][1].split('-')[0]}/${PX[p][1]}.mp4`; // PREVIEW ONLY
+const FILE=(p,e)=>`/m/people/${p.toLowerCase()}.${e}`;
 export const face=(p,on=1)=>`<span class="ph"><i style="background-image:url('${FILE(p,'webp')}');background-size:auto ${PEOPLE[p].z*100}%;background-position:${PEOPLE[p].f}"></i>${on?'<s></s>':''}${role(p)}</span>`;
 export const says=(p,t)=>`<div class="msg">${face(p,0)}<p><b><span data-raw>${p}</span>${home(p)}</b>${t}</p></div>`;
 const tile=p=>`<div class="cam" data-p="${p}"><video muted loop playsinline preload="none" poster="${FILE(p,'webp')}" src="${FILE(p,'mp4')}" style="object-position:${PEOPLE[p].pos}"></video><i class="tb">${i('big')}${i('flag','pc')}${i('x')}</i><span class="nm">${role(p)}<em></em><b data-raw>${p}</b></span>${PEOPLE[p].likes?`<span class="lk">${i('heart')}<b data-raw>${short(PEOPLE[p].likes)}</b></span>`:''}</div>`;
