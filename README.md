@@ -5,6 +5,7 @@ The public website for voxochat.com, built with [Astro](https://astro.build) and
 ## Where things are
 
 - `src/sections/`: the text and layout of each page, one file per page, in English
+- `src/sections/timeline.html`: the What's new page, newest day first. For a new day, copy a day's block to the top and add the translations
 - `src/i18n/`: the French, Arabic and Spanish text. Each line is "English": "translation". If you change an English sentence in a page, change it here too, or that sentence shows in English
 - `src/site.config.js`: the Windows and Android download links (empty means the button says "Coming soon") and the wallet address (empty hides every login and buy button)
 - `src/app.js`: prices, gifts, plans and the interactive parts
