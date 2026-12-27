@@ -4,7 +4,7 @@ const norm=s=>s.replace(/\s+/g,' ').trim();
 const num=(s,l)=>l==='fr'?s.replace(/(\d),(?=\d{3})/g,'$1\u202f').replace(/(\d)\.(\d)/g,'$1,$2').replace(/\$([\d\u202f,]+)/g,'$1\u00a0$$'):l==='es'?s.replace(/(\d),(?=\d{3})/g,'$1#').replace(/(\d)\.(\d)/g,'$1,$2').replace(/#/g,'.'):s;
 const PAT={
  left:{fr:t=>`Encore ${t}`,ar:t=>`بقي ${t}`,es:t=>`Quedan ${t}`},
- sent:{fr:g=>`a offert à Vee : ${g}`,ar:g=>`أرسلت إلى ڤي: ${g}`,es:g=>`has enviado a Vee: ${g}`},
+ sent:{fr:g=>`a offert à Maya : ${g}`,ar:g=>`أرسلت إلى Maya: ${g}`,es:g=>`has enviado a Maya: ${g}`},
  coins:{fr:c=>`${c} pièces`,ar:c=>`${c} عملة`,es:c=>`${c} monedas`},
  behind:{fr:', derrière tout le salon',ar:'، تظهر خلف الغرفة كلها',es:', detrás de toda la sala'},
  middle:{fr:', au centre du salon',ar:'، تظهر وسط الغرفة',es:', en el centro de la sala'},
@@ -17,7 +17,7 @@ export const translator=(l,D)=>s=>{if(l==='en')return s;const k=norm(s);let m;if
  if(D[k])return back(D[k]);
  if(/^[+$]?[\d,.]+%?$/.test(k))return back(num(k,l));
  if(m=k.match(/^(\d:\d\d) left$/))return back(PAT.left[l](m[1]));
- if(m=k.match(/^sent Vee (.+)$/))return back(PAT.sent[l](D[m[1]]||m[1]));
+ if(m=k.match(/^sent Maya (.+)$/))return back(PAT.sent[l](D[m[1]]||m[1]));
  if(m=k.match(/^([\d,]+) coins(, .+)?$/))return back(PAT.coins[l](num(m[1],l))+(m[2]?(m[2].includes('behind')?PAT.behind:PAT.middle)[l]:''));
  if(m=k.match(/^(\w+) badge\. Level (\d+) is ([\d,]+) more\.$/))return back(PAT.badge[l](D[m[1]]||m[1],m[2],num(m[3],l)));
  if(m=k.match(/^From ([\d,]+) coins of gifts$/))return back(PAT.from[l](num(m[1],l)));

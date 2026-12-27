@@ -41,4 +41,5 @@ Cloudflare Pages settings:
 ## Notes
 
 - Everything in the sample rooms (names, messages, reels) is made up, never real user content.
+- The people on the sample cameras are models from Pexels (free licence, pexels.com/license), never real members. Files in `public/m/people/`. Always say so near the room.
 - Still to add before launch: download links, final room prices, Privacy policy and Terms.

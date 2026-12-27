@@ -1,6 +1,7 @@
 // Everything that moves on the pages. Each block runs only on the page that has its elements.
 import {translator} from './lib/translate.js';
 import {WALLET} from './site.config.js';
+import {roomHTML,liven,says,still,ALL} from './room.js';
 const LANG=document.documentElement.lang;
 const words={fr:()=>import('./i18n/fr.json'),ar:()=>import('./i18n/ar.json'),es:()=>import('./i18n/es.json')};
 const say=translator(LANG,words[LANG]?(await words[LANG]()).default:{});
@@ -80,25 +81,21 @@ $('#pk').innerHTML=[[70,1],[350,3.65],[700,7.25],[1400,14.49],[3500,36.2],[7000,
 }
 
 /* ---------- the sample room ---------- */
-const CAST={Vee:['#F9C9A0','vee/hello'],Mochi:['#FFD0DF','mochi/dance'],Pip:['#BFE3FF','pip/hi'],Boo:['#CFC4FF','boo/hi']};
-const av=p=>`<span class="spr" style="--c:${CAST[p][0]};${spr(CAST[p][1])}"></span>`;
-const micS='<svg width="17" height="17" style="color:#22C55E"><use href="#mic"/></svg>';
-const line=(p,t)=>`<div class="msg">${av(p)}<p><b>${p}</b>${t}</p></div>`;
-const roomHTML=(name,sub,chat,vid)=>`<div class="room">${vid?'<video muted playsinline preload="metadata" poster="/m/film/alpha.jpg" src="/m/film/alpha.mp4"></video>':''}<div class="rh">${av('Vee')}<div><b>${name}</b><span>${sub}</span></div><span class="live">2 on mic</span></div><div class="rm"><div class="cams">${Object.entries(CAST).map(([k,[c,s]],i)=>`<div class="cam ${i<2?'talk':''}" style="--c:${c}"><img src="/m/st/${s}.webp" loading="lazy" alt=""><span>${k}</span></div>`).join('')}</div><div class="chat">${chat}</div><div class="box">Write a message</div></div><aside class="mem"><b>In this room<span>48 / 60</span></b><ul>${Object.keys(CAST).map((k,i)=>`<li>${av(k)}${k}${i<2?micS:''}</li>`).join('')}</ul></aside></div>`;
 if($('[data-room=home]')){
-$('[data-room=home]').innerHTML=roomHTML('Late night music','Room 20042, hosted by Vee',line('Pip','that high note though')+line('Boo','one more song please'),1);
+$('[data-room=home]').innerHTML=roomHTML({name:'Late night music',kind:'Music · English · OWNER: Maya',about:'Sing, play or just listen',chat:says('Elena','that high note though')+says('Adam','one more song please'),film:1});
+liven($('[data-room=home] .room'),calm);
 }
 
 if($('[data-room=rooms]')){
-$('[data-room=rooms]').innerHTML=roomHTML('Friday karaoke','Room 20107, hosted by Vee',line('Mochi','who is next?')+line('Pip','me! hand is up')+line('Boo','saving my voice for later'),0);
-$$('[data-room=rooms] .room').forEach(r=>{r.style.gridTemplateColumns='minmax(0,1fr)';$('.mem',r).remove();$('.cams',r).style.gridTemplateColumns='1fr 1fr';$('.rm',r).style.height='auto';$$('.cam',r).forEach(c=>c.style.aspectRatio='4/2.7')});
+$('[data-room=rooms]').innerHTML=roomHTML({name:'Friday karaoke',kind:'Karaoke · English · OWNER: Maya',about:'Everybody gets a turn',chat:says('Mina','who is next?')+says('Adam','me! hand is up')+says('Elena','saving my voice for later')});
+liven($('[data-room=rooms] .room'),calm);
 }
 
 if($('#tray')){
-const TR=['golden_star','heart','crown','phoenix','dragon','alpha'],room=$('[data-room=home] .room'),chat=$('.chat',room),vid=$('video',room);let ft,bt;
+const TR=['golden_star','heart','crown','phoenix','dragon','alpha'],room=$('[data-room=home] .room'),chat=$('.chat',room),vid=$('.film',room);let ft,bt;
 $('#tray').innerHTML=TR.map(i=>{const g=G.find(x=>x.i===i)||{i,t:'Golden Star',p:1};return`<button data-g="${i}"><img src="/m/gift/${i}.webp" loading="lazy" alt="">${g.t}<small>${n(g.p)}</small></button>`}).join('');
 let used=0;const send=i=>{used=1;const g=G.find(x=>x.i===i)||{t:'Golden Star',p:1};
- chat.insertAdjacentHTML('beforeend',`<div class="msg gift"><img src="/m/gift/${i}.webp" loading="lazy" alt=""><p><b>You</b>sent Vee ${g.t}</p></div>`);while(chat.children.length>5)chat.firstChild.remove();
+ chat.insertAdjacentHTML('beforeend',`<div class="msg gift"><img src="/m/gift/${i}.webp" loading="lazy" alt=""><p><b>You</b>sent Maya ${g.t}</p></div>`);while(chat.children.length>5)chat.firstChild.remove();
  $$('.fly:not(.star)',room).forEach(x=>x.remove());clearTimeout(bt);room.classList.remove('big','shake');vid.pause();
  if(i==='alpha'){vid.currentTime=0;room.classList.add('big');if(!calm)vid.play().catch(()=>{});setTimeout(()=>room.classList.contains('big')&&room.classList.add('shake'),3150);bt=setTimeout(()=>room.classList.remove('big','shake'),9200);return}
  const f=new Image;f.alt='';f.className='fly';
@@ -118,8 +115,7 @@ const hold=$('#hold'),wave=$('#wave');wave.innerHTML=Array.from({length:17},(_,i
 const talk=o=>{hold.classList.toggle('on',o);wave.classList.toggle('on',o);$('span',hold).textContent=o?"You're on the mic":'Hold to talk'};
 hold.onpointerdown=e=>{hold.setPointerCapture(e.pointerId);talk(true)};hold.onpointerup=hold.onpointercancel=()=>talk(false);hold.oncontextmenu=e=>e.preventDefault();
 addEventListener('keydown',e=>{if((e.key==='Control'||(e.key===' '&&document.activeElement===hold))){if(e.key===' ')e.preventDefault();talk(true)}});addEventListener('keyup',e=>{if(e.key==='Control'||e.key===' ')talk(false)});addEventListener('blur',()=>talk(false));
-const LC=[['#F9C9A0','vee/welcome'],['#FFD0DF','mochi/shy'],['#BFE3FF','pip/party'],['#CFC4FF','boo/hehe'],['#FFC2C2','strawberry/cool']];
-const lay=k=>{const l=$('#lay');l.style.gridTemplateColumns=k<3?`repeat(${k},minmax(0,1fr))`:k===4?'1fr 1fr':'repeat(6,minmax(0,1fr))';l.style.gridTemplateRows=k>3?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)';l.innerHTML=LC.slice(0,k).map(([c,s],i)=>`<i style="--c:${c};${k===3?'grid-column:span 2':k===5?`grid-column:span ${i<2?3:2}`:''}"><img src="/m/st/${s}.webp" loading="lazy" alt=""></i>`).join('')};
+const lay=k=>{const l=$('#lay');l.style.gridTemplateColumns=k<3?`repeat(${k},minmax(0,1fr))`:k===4?'1fr 1fr':'repeat(6,minmax(0,1fr))';l.style.gridTemplateRows=k>3?'repeat(2,minmax(0,1fr))':'minmax(0,1fr)';l.innerHTML=ALL.slice(0,k).map((p,i)=>`<i class="pcam" style="${k===3?'grid-column:span 2':k===5?`grid-column:span ${i<2?3:2}`:''}">${still(p)}</i>`).join('')};
 $('#laych').innerHTML=[1,2,3,4,5].map(i=>`<button class="chip" aria-pressed="${i===3}">${i} camera${i>1?'s':''}</button>`).join('');lay(3);
 $('#laych').onclick=e=>{const b=e.target.closest('button');if(b){press($('#laych'),b);lay($$('button',$('#laych')).indexOf(b)+1)}};
 }
