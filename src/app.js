@@ -1,7 +1,7 @@
 // Everything that moves on the pages. Each block runs only on the page that has its elements.
 import {translator} from './lib/translate.js';
 import {WALLET} from './site.config.js';
-import {roomHTML,liven,says,still,ALL} from './room.js';
+import {roomHTML,liven,says,still,ALL,shot} from './room.js';
 const LANG=document.documentElement.lang;
 const words={fr:()=>import('./i18n/fr.json'),ar:()=>import('./i18n/ar.json'),es:()=>import('./i18n/es.json')};
 const say=translator(LANG,words[LANG]?(await words[LANG]()).default:{});
@@ -123,13 +123,13 @@ $('#laych').onclick=e=>{const b=e.target.closest('button');if(b){press($('#laych
 }
 
 /* ---------- battle and XO ---------- */
-if($('#tug')){
-const S={r:0,b:0,t:20,on:0,tm:0};const bg=[['rose',1],['crown',3999],['teddy',100],['phoenix',19999],['dragon',25999],['ring',2499],['rocket',9999]];
-const paint=()=>{$('#sr').textContent=n(S.r);$('#sb').textContent=n(S.b);const a=Math.sqrt(S.r+50),b=Math.sqrt(S.b+50);$('#tug').style.width=Math.min(92,Math.max(8,a/(a+b)*100))+'%'};
-const hit=s=>{if(!S.on){S.r=S.b=0;S.t=20;S.on=1;S.tm=setInterval(()=>{S.t--;$('#clk').textContent=`0:${String(S.t).padStart(2,'0')} left`;if(S.t<=0){clearInterval(S.tm);S.on=0;$('#clk').textContent=(S.r===S.b?"It's a draw.":(S.r>S.b?'Vee':'Pip')+' wins!')+' Send a gift to play again.'}},1000)}
- const g=bg[Math.random()*bg.length|0],p=s==='r'?$('#pr'):$('#pb');S[s]+=g[1];paint();p.classList.add('hit');setTimeout(()=>p.classList.remove('hit'),200);const i=new Image;i.src=`/m/gift/${g[0]}.webp`;i.alt='';i.className='fg';i.style.left=20+Math.random()*45+'%';p.append(i);setTimeout(()=>i.remove(),900)};
-$('#gr').onclick=()=>hit('r');$('#gb').onclick=()=>hit('b');S.r=4098;S.b=2598;paint();
-$('#heat').innerHTML=[['Spark','From the start','#6B4E9B',110],['Flame','8,000 coins','#C2570C',150],['Blaze','30,000 coins','#C8321F',190],['Inferno','90,000 coins','#A8123F',235],['Supernova','250,000 coins','linear-gradient(60deg,#C81E4A,#B45309 30%,#15803D 55%,#1D4ED8 78%,#7C3AED)',285]].map(([t,c,k,h],i)=>`<div style="--c:${k};--h:${h}px;--h2:${60+i*10}%"><b>${t}</b><span>${c}</span></div>`).join('');
+if($('#battle')){
+const {battle,heats,HEAT,ramp}=await import('./battle.js');
+$('#bg2').innerHTML=['Nina','Marco'].map((p,s)=>`<div data-side="${s}"><h2>Send ${p} a gift</h2><div>${['crown','phoenix','universe','alpha'].map(i=>{const g=G.find(x=>x.i===i);return`<button data-gift="${i}" style="--c:${s?'#2F6BFF':'#F0483A'}"><img src="/m/gift/${i}.webp" alt="">${g.t}<small>${n(g.p)}</small></button>`}).join('')}</div></div>`).join('');
+const where={fr:'fr-FR',es:'es-ES'}[LANG]||'en-US';
+battle($('.duel'),{gifts:G,say,calm,n:x=>Math.round(x).toLocaleString(where,{useGrouping:'always'})});
+$('#heat').innerHTML=HEAT.map(([t,c],i)=>`<div style="--h:${[110,150,190,235,285][i]}px;--h2:${60+i*10}%;${[0,1].map(s=>[1,2].map(k=>`--${'rb'[s]}${k}:${ramp(s,i,.6)[k]}`).join(';')).join(';')}"><b>${t}</b><span>${c?n(c)+' coins':'From the start'}</span></div>`).join('')+'<canvas aria-hidden="true"></canvas>';
+if(!calm)heats($('#heat'),$('#heat canvas'));
 let xb=Array(9).fill(''),xt='X';const xo=$('#xo'),W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const dxo=()=>{xo.innerHTML=xb.map((c,i)=>`<button class="${c}" aria-label="Square ${i+1}${c?', '+c:''}">${c}</button>`).join('')};dxo();
 xo.onclick=e=>{const i=$$('button',xo).indexOf(e.target.closest('button'));if(i<0)return;const over=()=>W.find(w=>xb[w[0]]&&w.every(k=>xb[k]===xb[w[0]]))||xb.every(Boolean);if(over()){xb=Array(9).fill('');xt='X';dxo();$('#xot').textContent='Red starts. Tap a square.';return}if(xb[i])return;xb[i]=xt;xt=xt==='X'?'O':'X';dxo();const w=W.find(w=>xb[w[0]]&&w.every(k=>xb[k]===xb[w[0]]));$('#xot').textContent=w?(xb[w[0]]==='X'?'Red':'Blue')+' wins. Tap to play again.':xb.every(Boolean)?'A draw. Tap to play again.':(xt==='X'?'Red':'Blue')+"'s move."};
@@ -138,10 +138,12 @@ xo.onclick=e=>{const i=$$('button',xo).indexOf(e.target.closest('button'));if(i<
 /* ---------- reels ---------- */
 if($('#rl')){
 const ico={h:'<path d="M12 21S3 14.500 3 8.500A4.800 4.800 0 0112 6a4.800 4.800 0 019 2.500C21 14.500 12 21 12 21z" fill="currentColor"/>',c:'<path d="M4 5h16v11H9l-5 4z" fill="currentColor"/>',s:'<path d="M14 5l7 7-7 7v-4c-6 0-9 2-11 5 0-7 4-11 11-11z" fill="currentColor"/>'};
-$('#rl').innerHTML=[['#111','bear','Vee','The Colossus just walked into my room','12.4K','318'],['#FF8FB1','mochi/dance','Mochi','Friday mood #dance','8,210','144'],['#0F766E','pip/party','Pip','Room birthday, thank you all','3,902','97'],['#4338CA','boo/invisible','Boo','Now you see me #magic','21K','640']].map(([c,m,p,t,l,k])=>`<article style="--c:${c}">${m==='bear'?'<video data-auto muted loop playsinline poster="/m/film/bear.jpg" src="/m/film/bear.mp4"></video>':`<img src="/m/st/${m}.webp" loading="lazy" alt="">`}<div class="cap"><b>${p}</b>${t}</div><div class="act"><button aria-label="Like" data-like><svg viewBox="0 0 24 24">${ico.h}</svg></button>${l}<button aria-label="Comments" tabindex="-1"><svg viewBox="0 0 24 24">${ico.c}</svg></button>${k}<button aria-label="Share" tabindex="-1"><svg viewBox="0 0 24 24">${ico.s}</svg></button>Share</div></article>`).join('');
+const REELS=[['party','Stella','Room birthday, thank you all','12.4K','318'],['sing','Mei','Practising for tonight\'s room #singing','8,210','144'],['cook','Luca','Dinner first, then the mic #cooking','3,902','97'],['cup','Ingrid','I made this cup myself #pottery','21K','640']];
+$('#rl').innerHTML=REELS.map(([v,p,t,l,k])=>`<article style="--c:#1A1428"><video muted loop playsinline preload="none" poster="/m/people/r-${v}.webp" src="/m/people/r-${v}.mp4"></video><div class="cap"><b data-raw>${p}</b><span>${t}</span></div><div class="act"><button aria-label="Like" data-like><svg viewBox="0 0 24 24">${ico.h}</svg></button>${l}<button aria-label="Comments" tabindex="-1"><svg viewBox="0 0 24 24">${ico.c}</svg></button>${k}<button aria-label="Share" tabindex="-1"><svg viewBox="0 0 24 24">${ico.s}</svg></button>Share</div></article>`).join('');
+if(!calm){const o=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.55});$$('#rl video').forEach(v=>o.observe(v))}
 $('#rl').onclick=e=>e.target.closest('[data-like]')?.classList.toggle('on');
-$('#posts').innerHTML=[['#FFD9A0','food/pizza'],['#C7E8FF','pip/on-my-way'],['#FFC9D9','romantic/rose'],['#D9CCFF','boo/spooky'],['#BDEBD3','music/guitar'],['#FFE79A','vee/good-morning'],['#F9C4B0','food/ramen'],['#C9D4FF','mochi/hungry'],['#FFD0EE','romantic/heart-balloons']].map(([c,s])=>`<i style="--c:${c}"><img src="/m/st/${s}.webp" loading="lazy" alt=""></i>`).join('');
-$('#stor').innerHTML=[['Vee','#F9C9A0','vee/good-morning'],['Mochi','#FFD0DF','mochi/hungry'],['Pip','#BFE3FF','pip/cold'],['Boo','#CFC4FF','boo/peekaboo'],['Berry','#FFC2C2','strawberry/cool']].map(([t,c,s])=>`<div><span class="spr" style="--c:${c};${spr(s)}"></span>${t}</div>`).join('');
+$('#posts').innerHTML=Array.from({length:9},(_,i)=>`<img src="/m/people/p${i+1}.webp" loading="lazy" alt="" width="360" height="360">`).join('');
+$('#stor').innerHTML=ALL.map(p=>`<div><i class="pic" style="${shot(p)}"></i><span data-raw>${p}</span></div>`).join('');
 }
 
 /* ---------- levels: the app's own gems ---------- */
@@ -184,3 +186,4 @@ $('#pt').onclick=e=>{const b=e.target.closest('button');if(!b)return;press($('#p
 /* ---------- help ---------- */
 if($('#q'))$('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase();let any=0;$$('#fq section').forEach(s=>{let c=0;$$('details',s).forEach(d=>{const m=d.textContent.toLowerCase().includes(v);d.hidden=!m;c+=m});s.hidden=!c;any+=c});$('#none').hidden=!!any};
 $$('[data-spr]').forEach(e=>e.style.cssText+=spr(e.dataset.spr));
+$$('[data-pic]').forEach(e=>e.style.cssText+=';'+shot(e.dataset.pic));

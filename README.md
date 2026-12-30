@@ -42,5 +42,6 @@ Cloudflare Pages settings:
 ## Notes
 
 - Everything in the sample rooms (names, messages, reels) is made up, never real user content.
-- The people on the sample cameras are models from Pexels (free licence, pexels.com/license), never real members. Files in `public/m/people/`. Always say so near the room.
+- The people on the sample cameras, in the battle, reels, posts and stories are models from Pexels (free licence, pexels.com/license), never real members, and their names are made up. Files in `public/m/people/`. Always say so near them (the footer says it on every page).
+- `src/battle.js` plays the sample gift battle: the same fire and ice as the app (decision 0101 in the app repo). It only runs while it is on screen, and stands still for visitors who ask for less movement.
 - Still to add before launch: download links, final room prices, Privacy policy and Terms.

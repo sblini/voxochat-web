@@ -72,6 +72,8 @@ export const roomHTML=({name,kind,about,chat,film})=>`<div class="room">${film?'
 /** One camera of the voice page: a still picture with a name. */
 export const still=p=>`<span class="stl" style="background-image:url('${FILE(p,'webp')}');background-position:${PEOPLE[p].pos}"></span><span class="nm">${role(p)}<em></em><b data-raw>${p}</b></span>`;
 export const ALL=NAMES;
+/** The style of one square picture: a person on camera, or a number from the crowd. */
+export const shot=p=>{const o=PEOPLE[p];return o?`background-image:url('${FILE(p,'webp')}');background-size:auto ${o.z*100}%;background-position:${o.f}`:PIC(p)};
 
 /** Brings a drawn room to life: the layout buttons, the hearts, the clips (only while on screen). */
 export const liven=(room,calm)=>{

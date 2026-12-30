@@ -130,3 +130,4 @@ footer h3{font-size:15px;color:#CDBCF5;font-weight:600;letter-spacing:0}footer l
 .tier .btn{margin-top:auto;background:#fff;color:#1B1030}.tier ul+.btn{margin-top:auto}.tier ul:has(+.btn){margin-bottom:22px}
 #bar .btn{text-align:center}#sheet nav>.btn{color:#fff;margin-bottom:8px}#bar .btn.two{flex:0 1 auto;padding:0 20px}
 @media(max-width:860px){.wlt{grid-template-columns:72px minmax(0,1fr)}.wlt .btn{grid-column:1/-1}}
+.pic{display:block;aspect-ratio:1;border-radius:28%;background-size:cover;background-repeat:no-repeat;background-color:#33205E;font-style:normal}.shot{width:min(400px,88%);margin-inline:auto;border-radius:32px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 40px 80px -34px rgba(20,4,60,.7)}

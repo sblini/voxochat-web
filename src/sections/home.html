@@ -4,7 +4,7 @@
 .hh .lead{margin:0}.hh .cta{margin-top:20px}
 .door{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;border-radius:28px;padding:28px;text-decoration:none;overflow:hidden;color:#fff;background:var(--c);transition:transform .25s}
 .door:hover{transform:translateY(-5px)}.door h3{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.025em}.door p{margin-top:8px;font-size:15.5px;max-width:34ch}
-.door img{width:min(64%,190px);margin-block:10px -14px;margin-inline:auto -6px}.door.k{color:#231500}
+.door img{width:min(64%,190px);margin-block:10px -14px;margin-inline:auto -6px}.door .mini{display:flex;gap:8px;margin:18px 0 0}.door .mini .pic{flex:1;max-width:134px;border-radius:24%}.door .mini img{width:auto;min-width:0;margin:0;object-fit:cover}.door .vs{position:relative;gap:3px;height:168px;border-radius:20px;overflow:hidden}.door .vs img{width:50%;height:100%;object-position:50% 28%}.door .vs b{position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:12px;border:2px solid #fff;background:#0A0512;display:grid;place-items:center;font-size:16px}.door .fan{height:168px;gap:10px}.door .fan img{flex:1;height:200px;border-radius:16px;margin-bottom:-40px}.door.k{color:#231500}
 .doors{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}.doors a{grid-column:span 4}.doors a:nth-child(-n+2){grid-column:span 6}
 @media(max-width:860px){.hh .t{grid-template-columns:minmax(0,1fr)}.doors a,.doors a:nth-child(-n+2){grid-column:span 6}}
 @media(max-width:620px){.doors a,.doors a:nth-child(-n+2){grid-column:1/-1;min-height:0}.door img{width:130px;margin-top:-6px}}
@@ -21,10 +21,10 @@
 <div class="band"><div class="w">
   <div class="head"><h2>What you can do on Voxo</h2></div>
   <div class="doors">
-    <a class="door" href="#rooms" style="--c:#6D28D9"><div><h3>Join a room, or open your own</h3><p>Voice, chat and cameras together, with staff you choose to keep it friendly.</p></div><img src="/m/st/vee/hello.webp" loading="lazy" alt=""></a>
-    <a class="door" href="#games" style="--c:#C81E4A"><div><h3>Battle with gifts</h3><p>Two players, a few minutes, one winner. The whole room decides who.</p></div><img src="/m/st/hype/trophy.webp" loading="lazy" alt=""></a>
+    <a class="door" href="#rooms" style="--c:#6D28D9"><div><h3>Join a room, or open your own</h3><p>Voice, chat and cameras together, with staff you choose to keep it friendly.</p></div><span class="mini"><i class="pic" data-pic="Maya"></i><i class="pic" data-pic="Leo"></i><i class="pic" data-pic="Elena"></i><i class="pic" data-pic="Adam"></i></span></a>
+    <a class="door" href="#games" style="--c:#C81E4A"><div><h3>Battle with gifts</h3><p>Two players, a few minutes, one winner. The whole room decides who.</p></div><span class="mini vs"><img src="/m/people/nina.webp" loading="lazy" alt=""><img src="/m/people/marco.webp" loading="lazy" alt=""><b data-raw>VS</b></span></a>
     <a class="door k" href="#gifts" style="--c:#FFC940"><div><h3>Send a gift everyone sees</h3><p>48 gifts, each with its own film and sound.</p></div><img src="/m/gift/dragon.webp" loading="lazy" alt=""></a>
-    <a class="door" href="#reels" style="--c:#0E7490"><div><h3>Watch and post reels</h3><p>Short videos, photo posts and stories.</p></div><img src="/m/st/mochi/dance.webp" loading="lazy" alt=""></a>
+    <a class="door" href="#reels" style="--c:#0E7490"><div><h3>Watch and post reels</h3><p>Short videos, photo posts and stories.</p></div><span class="mini fan"><img src="/m/people/r-cup.webp" loading="lazy" alt=""><img src="/m/people/r-party.webp" loading="lazy" alt=""><img src="/m/people/r-sing.webp" loading="lazy" alt=""></span></a>
     <a class="door" href="#stickers" style="--c:#312E81"><div><h3>Say it with a sticker</h3><p>208 animated stickers in 18 packs, free.</p></div><img src="/m/st/boo/peekaboo.webp" loading="lazy" alt=""></a>
   </div>
 </div></div>
@@ -35,4 +35,4 @@
   <div><h2>Good hosts earn from their rooms</h2><p class="lead">When someone gets a gift, 35% of its value goes to them as diamonds. The room's owner gets 5% too, whoever received it.</p><p class="cta"><a class="btn" href="#earn">See how earning works</a></p></div>
   <div class="card" style="background:var(--soft);border:0"><div class="bars" data-bars="1000"></div></div>
 </div></div>
-<div class="band violet"><div class="w split"><div><h2>Get Voxo Chat</h2><p class="lead">On your Windows PC, or on your Android phone. Same account, same rooms.</p><div class="row cta" data-dl></div></div><img src="/m/st/pip/party.webp" loading="lazy" alt="" style="width:min(300px,70%);margin-inline:auto"></div></div>
+<div class="band violet"><div class="w split"><div><h2>Get Voxo Chat</h2><p class="lead">On your Windows PC, or on your Android phone. Same account, same rooms.</p><div class="row cta" data-dl></div></div><img class="shot" src="/m/people/phone.webp" loading="lazy" alt="A woman on her sofa, smiling at her phone"></div></div>
