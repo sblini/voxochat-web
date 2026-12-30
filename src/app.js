@@ -102,7 +102,9 @@ let used=0;const send=i=>{used=1;const g=G.find(x=>x.i===i)||{t:'Golden Star',p:
  if(i==='golden_star'){f.classList.add('star');f.src='/m/gift/golden_star.webp';room.append(f);setTimeout(()=>f.remove(),1800);return}
  f.src=`/m/film/${i}.webp`;room.append(f);clearTimeout(ft);ft=setTimeout(()=>f.remove(),{heart:3200,crown:4400,phoenix:7000,dragon:8000}[i])};
 $('#tray').onclick=e=>{const b=e.target.closest('button');if(b)send(b.dataset.g)};
-if(!calm)setTimeout(()=>{if(!used&&$('#tray'))send('alpha')},1400);
+// The wolf comes once, by itself, after the room has been on screen for 12 seconds: first the cameras and the chat.
+if(!calm){let seen=false,left=12;new IntersectionObserver(l=>{seen=l[l.length-1].isIntersecting},{threshold:.4}).observe(room);
+ const wait=setInterval(()=>{if(used){clearInterval(wait);return}if(seen&&!document.hidden&&--left<=0){clearInterval(wait);send('alpha')}},1000)}
 }
 
 /* ---------- rooms, voice ---------- */
