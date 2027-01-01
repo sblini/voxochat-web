@@ -1,6 +1,6 @@
-# Voxo Chat website
+# Hoyzo website
 
-The public website for voxochat.com, built with [Astro](https://astro.build) and hosted on Cloudflare.
+The public website for hoyzo.com, built with [Astro](https://astro.build) and hosted on Cloudflare.
 
 ## Where things are
 

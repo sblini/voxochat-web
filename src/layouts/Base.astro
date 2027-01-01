@@ -33,7 +33,7 @@ const shown = page ?? 'home';
 <body>
 <Fragment set:html={icons} />
 <header id="top"><div class="w">
-  <a class="logo" href={path(lang, 'home')} dir="ltr"><img src="/favicon.svg" alt="" width="36" height="36"><span>Voxo <b>Chat</b></span></a>
+  <a class="logo" href={path(lang, 'home')} dir="ltr"><img src="/favicon.svg" alt="" width="36" height="36"><span>Hoyzo</span></a>
   {MENU.slice(0, 2).map(drop).map((m) => <div class="dd"><button aria-expanded="false">{t(m[0])}</button><ul>{m[1].map(([p, n, d]) => <li><a href={path(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(n)}<small>{t(d)}</small></a></li>)}</ul></div>)}
   <a class="nl" href={path(lang, 'plans')} aria-current={page === 'plans' ? 'page' : undefined}>{t('Plans')}</a>
   {MENU.slice(2).map((m) => <div class="dd"><button aria-expanded="false">{t(m[0])}</button><ul>{m[1].map(([p, n, d]) => <li><a href={path(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(n)}<small>{t(d)}</small></a></li>)}</ul></div>)}
@@ -45,13 +45,13 @@ const shown = page ?? 'home';
   <a class="btn" href={path(lang, 'get')}>{t('Download')}</a>
   <button class="ic" id="burger" aria-label={t('Open menu')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<div id="sheet" hidden><header><a class="logo" href={path(lang, 'home')} dir="ltr"><img src="/favicon.svg" alt="" width="36" height="36"><span>Voxo <b>Chat</b></span></a><button class="ic" id="close" aria-label={t('Close menu')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div id="sheet" hidden><header><a class="logo" href={path(lang, 'home')} dir="ltr"><img src="/favicon.svg" alt="" width="36" height="36"><span>Hoyzo</span></a><button class="ic" id="close" aria-label={t('Close menu')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
 <nav>{WALLET && <a class="btn" href={WALLET + '/'}>{t('Log in')}</a>}{[...MENU.slice(0, 2), ['Plans', [['plans', 'Plans']]], MENU[2], ['Get the app', [['get', 'Download']]]].map((m) => <Fragment><h3>{t(m[0])}</h3>{m[1].map(([p, n]) => <a href={path(lang, p)} aria-current={p === page ? 'page' : undefined}>{t(n)}</a>)}</Fragment>)}</nav></div>
 <main><slot /></main>
-<footer><div class="w"><div><a class="logo" href={path(lang, 'home')} dir="ltr"><img src="/favicon.svg" alt="" width="36" height="36"><span>Voxo <b>Chat</b></span></a><p>{t('Live rooms, reels and gifts for people 18 and over.')}</p><p style="font-size:13.5px;opacity:.75">{t('The people in our pictures are models, not Voxo members.')}</p><p dir="ltr" style="text-align:start">© 2026 Voxo Chat</p></div>
-{[MENU[0], MENU[1], ['Voxo Chat', [['plans', 'Plans'], ['get', 'Download'], ['safety', 'Safety'], ['help', 'Help']]]].map((m) => <div><h3>{t(m[0])}</h3><ul>{m[1].map(([p, n]) => <li><a href={path(lang, p)}>{t(n)}</a></li>)}</ul></div>)}
+<footer><div class="w"><div><a class="logo" href={path(lang, 'home')} dir="ltr"><img src="/favicon.svg" alt="" width="36" height="36"><span>Hoyzo</span></a><p>{t('Live rooms, reels and gifts for people 18 and over.')}</p><p style="font-size:13.5px;opacity:.75">{t('The people in our pictures are models, not Hoyzo members.')}</p><p dir="ltr" style="text-align:start">© 2026 Hoyzo</p></div>
+{[MENU[0], MENU[1], ['Hoyzo', [['plans', 'Plans'], ['get', 'Download'], ['safety', 'Safety'], ['help', 'Help']]]].map((m) => <div><h3>{t(m[0])}</h3><ul>{m[1].map(([p, n]) => <li><a href={path(lang, p)}>{t(n)}</a></li>)}</ul></div>)}
 <div><h3>{t('Legal')}</h3><p style="margin-top:6px">{t('Privacy policy and Terms are added before launch.')}</p></div></div></footer>
-{page !== 'get' && <div id="bar"><a class="btn" href={path(lang, 'get')}>{t('Get Voxo Chat, free')}</a>{WALLET && <a class="btn two" href={WALLET + '/'}>{t('Log in')}</a>}</div>}
+{page !== 'get' && <div id="bar"><a class="btn" href={path(lang, 'get')}>{t('Get Hoyzo, free')}</a>{WALLET && <a class="btn two" href={WALLET + '/'}>{t('Log in')}</a>}</div>}
 <script>import '../app.js';</script>
 </body>
 </html>

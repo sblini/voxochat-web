@@ -55,7 +55,7 @@ export function section(name, lang) {
   const lead = html.match(/<p class="lead"[^>]*>([\s\S]*?)<\/p>/);
   return {
     html,
-    title: name === 'home' ? `Voxo Chat: ${h1}` : `${h1} | Voxo Chat`,
+    title: name === 'home' ? `Hoyzo: ${h1}` : h1.includes('Hoyzo') ? h1 : `${h1} | Hoyzo`,
     description: lead && name !== 'help' ? strip(lead[1]) : say('Live rooms, reels and gifts for people 18 and over.'),
   };
 }
