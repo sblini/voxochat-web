@@ -55,12 +55,12 @@ food:['Food','burger croissant donut fries hot-dog ice-cream kunafa pizza popcor
 'flags-america':['Flags: America','argentina brazil canada chile colombia cuba dominican-republic ecuador guatemala mexico peru uruguay usa venezuela'],
 'flags-asia':['Flags: Asia','bangladesh china india indonesia japan kazakhstan malaysia nepal pakistan philippines singapore south-korea sri-lanka thailand uzbekistan vietnam']};
 for(const k in PK)PK[k][1]=PK[k][1].split(' ');
-const spr=id=>{const[p,s]=id.split('/'),l=PK[p][1],i=l.indexOf(s);return`background-image:url(/m/sheet/${p}.webp);background-size:${l.length*100}% 100%;background-position:${i/(l.length-1)*100}% 0`};
+const spr=id=>{const[p,s]=id.split('/'),l=PK[p][1],i=l.indexOf(s);return`background-image:url(/m/sheet/${p}.webp?v=2);background-size:${l.length*100}% 100%;background-position:${i/(l.length-1)*100}% 0`};
 if($('#packs')){
 $('#packs').innerHTML=Object.entries(PK).map(([k,[t,l]])=>`<div class="pack" id="k-${k}" style="scroll-margin-top:140px"><h3>${t}<small>${l.length} stickers</small></h3><div class="sg">${l.map(s=>`<button data-s="${k}/${s}" aria-label="${label(s)}"><span class="spr" style="${spr(k+'/'+s)}"></span></button>`).join('')}</div></div>`).join('');
 $('#pch').innerHTML=Object.entries(PK).map(([k,[t]])=>`<button class="chip" data-k="${k}">${t}</button>`).join('');
 $('#pch').onclick=e=>{const b=e.target.closest('button');if(b)$('#k-'+b.dataset.k).scrollIntoView({behavior:calm?'auto':'smooth'})};
-const play=b=>{if(b.classList.contains('play')||b.dataset.w)return;b.dataset.w=1;const i=new Image;i.alt='';i.onload=()=>{if(!b.dataset.w)return;b.append(i);b.classList.add('play')};i.src=`/m/st/${b.dataset.s}.webp`},stop=b=>{delete b.dataset.w;b.classList.remove('play');$('img',b)?.remove()};
+const play=b=>{if(b.classList.contains('play')||b.dataset.w)return;b.dataset.w=1;const i=new Image;i.alt='';i.onload=()=>{if(!b.dataset.w)return;b.append(i);b.classList.add('play')};i.src=`/m/st/${b.dataset.s}.webp?v=2`},stop=b=>{delete b.dataset.w;b.classList.remove('play');$('img',b)?.remove()};
 $$('.sg button').forEach(b=>{b.onpointerenter=e=>{if(e.pointerType==='mouse')play(b)};b.onpointerleave=e=>{if(e.pointerType==='mouse')stop(b)};b.onclick=()=>{$$('.sg .play').forEach(x=>x!==b&&stop(x));play(b)}});
 }
 
